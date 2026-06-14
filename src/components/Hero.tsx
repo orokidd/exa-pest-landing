@@ -9,7 +9,7 @@ export default function Hero() {
 
 			<div className="hero-text">
 				<p className="big-text">We Eliminate Every Pest, Guaranteed</p>
-				<p className="small-text">Professional pest control for homes and businesses. Fast, safe, and guaranteed results — or we come back for free.</p>
+				<p className="small-text">Professional pest control for homes and businesses.<br />Fast, safe, and guaranteed results.</p>
 			</div>
 		</div>
 	)
