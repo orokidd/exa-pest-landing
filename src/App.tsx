@@ -1,11 +1,14 @@
-import './App.css'
-import Navbar from './components/Navbar'
+import "./App.css"
+import Navbar from "./components/Navbar"
+import Hero from "./components/Hero"
 
 function App() {
-
-  return (
-    <Navbar />
-  )
+	return (
+		<>
+			<Navbar />
+			<Hero />
+		</>
+	)
 }
 
 export default App

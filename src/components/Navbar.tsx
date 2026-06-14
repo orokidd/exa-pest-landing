@@ -1,17 +1,18 @@
+import companyLogo from '../assets/exa-logo.png'
+
 export default function Navbar() {
 	return (
 		<nav className="navbar">
-			<div>
-				<h1>Exa Pest</h1>
+			<div className='nav-logo'>
+				<img src={companyLogo} className="nav-logo-img" alt="Exa Pest Logo" />
 			</div>
 			<div className="nav-links">
 				<p>Services</p>
 				<p>About Us</p>
 				<p>News</p>
-				<p>Contact Us</p>
 			</div>
 			<div>
-				<button>Start a Project</button>
+				<button>Contact Us</button>
 			</div>
 		</nav>
 	)
