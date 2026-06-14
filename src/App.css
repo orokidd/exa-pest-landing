@@ -1,0 +1,92 @@
+/* css reset */
+* {
+	box-sizing: border-box;
+	margin: 0;
+}
+
+body {
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+	font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	overflow-wrap: break-word;
+}
+
+p {
+	text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	text-wrap: balance;
+}
+ul,
+li,
+ol {
+	padding-left: 0;
+	list-style: none;
+}
+a {
+	text-decoration: none;
+	color: inherit;
+}
+
+/* button reset */
+button {
+	background: none;
+	border: none;
+	padding: 0;
+}
+
+/* own css */
+
+@font-face {
+	font-family: inter;
+	src: url("./assets/Inter_variable.ttf") format("truetype");
+}
+
+body {
+	background-color: var(--bg);
+	color: var(--fg);
+	font-family: inter;
+}
+
+.navbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20px;
+	background-color: #f8f8f8;
+}
+
+.nav-links {
+	display: flex;
+	gap: 20px;
+}
