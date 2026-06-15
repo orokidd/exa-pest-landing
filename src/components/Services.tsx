@@ -68,10 +68,10 @@ export default function Services() {
 
 	useGSAP(() => {
 		if (dragRef.current) {
-			const loop = horizontalLoop(dragRef.current.children, {
-				paused: true,
-				draggable: true,
-                snap: false,
+			    horizontalLoop(dragRef.current.children, {
+				    paused: true,
+				    draggable: true,
+                    snap: false,
 			})
 		}
 	})

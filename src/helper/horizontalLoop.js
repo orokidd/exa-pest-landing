@@ -150,6 +150,7 @@ export default function horizontalLoop(items, config) {
     }
     if (config.draggable && typeof(Draggable) === "function") {
       proxy = document.createElement("div")
+
       let wrap = gsap.utils.wrap(0, 1),
         ratio, startProgress, draggable, dragSnap, lastSnap, wasPlaying,
         align = () => tl.progress(wrap(startProgress + (draggable.startX - draggable.x) * ratio)),
