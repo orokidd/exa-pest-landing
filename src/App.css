@@ -5,7 +5,7 @@
 }
 
 body {
-	line-height: 1.5;
+	line-height: 1.2;
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -170,7 +170,7 @@ body {
 	transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.service {
+.service-heading {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 
