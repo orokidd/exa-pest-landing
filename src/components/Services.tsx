@@ -111,6 +111,28 @@ function ServiceCard({ title, description, image }: { title: string; description
 
 export default function Services() {
 	const cardsContainer = useRef<HTMLDivElement | null>(null)
+	const dragLabel = useRef<HTMLDivElement | null>(null)
+
+	const dragLabelMove = (e: React.MouseEvent) => {
+		const dragLabelElement = dragLabel.current
+
+		gsap.to(dragLabelElement, {
+            opacity: 1,
+			x: e.clientX,
+			y: e.clientY,
+            duration: 0.5,
+            ease: "power3.out",
+		})
+	}
+
+	const dragLabelLeave = () => {
+		const dragLabelElement = dragLabel.current
+
+		gsap.to(dragLabelElement, {
+			opacity: 0,
+            duration: 0.4,
+		})
+	}
 
 	useGSAP(() => {
 		if (cardsContainer.current) {
@@ -130,7 +152,11 @@ export default function Services() {
 				<p className="text-3">Explore our services</p>
 			</div>
 
-			<div className={styles.cardsContainer} ref={cardsContainer}>
+			<div className={styles.dragLabel} ref={dragLabel}>
+				<p>Drag</p>
+			</div>
+
+			<div className={styles.cardsContainer} ref={cardsContainer} onMouseMove={dragLabelMove} onMouseLeave={dragLabelLeave}>
 				{services.map((service, index) => (
 					<ServiceCard key={index} title={service.title} description={service.description} image={service.image} />
 				))}

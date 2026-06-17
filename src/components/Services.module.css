@@ -1,11 +1,30 @@
 .cardsContainer {
+    position: relative;
 	display: flex;
     overflow: hidden;
-    
+}
+
+.dragLabel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 10;
+
+    padding: 24px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    background-color: #ffffffab;
+    color: #152042;
 }
 
 .card {
     perspective: 1000px;
+    z-index: 1;
 }
 
 .innerCard {
