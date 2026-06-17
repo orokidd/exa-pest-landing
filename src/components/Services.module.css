@@ -1,9 +1,14 @@
 .cardsContainer {
 	display: flex;
     overflow: hidden;
+    
 }
 
 .card {
+    perspective: 1000px;
+}
+
+.innerCard {
 	display: flex;
 	flex-direction: column;
 	flex: 1;
@@ -15,6 +20,8 @@
 	color: white;
 	overflow: hidden;
     flex-shrink: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
 }
 
 .cardTexts {
