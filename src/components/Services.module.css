@@ -14,6 +14,7 @@
     left: 0;
     pointer-events: none;
     z-index: 10;
+    opacity: 0;
 
     padding: 24px;
     aspect-ratio: 1/1;

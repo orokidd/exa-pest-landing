@@ -131,6 +131,7 @@ export default function Services() {
 		gsap.to(dragLabelElement, {
 			opacity: 0,
             duration: 0.4,
+            overwrite: true,
 		})
 	}
 
