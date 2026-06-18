@@ -32,36 +32,36 @@ const how = [
 ]
 
 function Card({ title, description, image }: { title: string; description: string; image: string }) {
-	// const cardDescription = useRef<HTMLDivElement | null>(null)
-    // const cardTitle = useRef<HTMLDivElement | null>(null)
+	const cardHeading = useRef<HTMLDivElement | null>(null)
+	const tl = useRef<gsap.core.Timeline | null>(null)
 
-	// const cardHover = () => {
-	// 	gsap.to(cardDescription.current, { x: 0, opacity: 1 })
-    //     gsap.to(cardTitle.current, { x: -200, opacity: 0 })
-	// }
+    const cardEnter = () => {
+        tl.current?.play()
+    }
 
-	// const cardLeave = () => {
-	// 	gsap.to(cardDescription.current, {
-	// 		x: 200,
-	// 		opacity: 0,
-	// 		duration: 0.4,
-	// 	})
-    //     gsap.to(cardTitle.current, {
-	// 		x: 0,
-	// 		opacity: 1,
-	// 		duration: 0.4,
-	// 	})
-	// }
+    const cardLeave = () => {
+        tl.current?.reverse()
+    }
+
+	useGSAP(() => {
+		tl.current = gsap.timeline({ paused: true })
+
+		tl.current.to(cardHeading.current, {
+			x: -200,
+			opacity: 0,
+			duration: 0.4,
+		})
+	})
 
 	// useGSAP(() => {
 	// 	gsap.set(cardDescription.current, { x: 200, opacity: 0 })
 	// })
 
 	return (
-		<div className={styles.card}>
-			<div className={styles.cardHeading}>
+		<div className={styles.card} onMouseEnter={cardEnter} onMouseLeave={cardLeave}>
+			<div className={styles.cardHeading} ref={cardHeading}>
 				<img src={image} alt="" />
-                <div className={styles.cardTitle}>{title}</div>
+				<div className={styles.cardTitle}>{title}</div>
 			</div>
 
 			<div className={styles.cardDetails}>
