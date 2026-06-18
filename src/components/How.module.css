@@ -76,16 +76,6 @@
     z-index: -1;
 }
 
-/* .innerBorder {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #f0f0f0;
-    border-radius: 8px;
-} */
-
 .card:hover .outerBorder {
     opacity: 1;
     animation: borderAnimation 0.5s ease forwards;
@@ -94,10 +84,6 @@
 .card:hover {
     background-color: #152042;
 }
-
-/* .card:hover .innerBorder {
-    animation: borderAnimation 0.5s ease forwards;
-} */
 
 @keyframes borderAnimation {
     0% {
