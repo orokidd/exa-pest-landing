@@ -32,42 +32,41 @@ const how = [
 ]
 
 function Card({ title, description, image }: { title: string; description: string; image: string }) {
-	const cardHeading = useRef<HTMLDivElement | null>(null)
-	const tl = useRef<gsap.core.Timeline | null>(null)
+	// const cardHeading = useRef<HTMLDivElement | null>(null)
+	// const tl = useRef<gsap.core.Timeline | null>(null)
 
-    const cardEnter = () => {
-        tl.current?.play()
-    }
+	// const cardEnter = () => {
+	// 	tl.current?.play()
+	// }
 
-    const cardLeave = () => {
-        tl.current?.reverse()
-    }
+	// const cardLeave = () => {
+	// 	tl.current?.reverse()
+	// }
 
-	useGSAP(() => {
-		tl.current = gsap.timeline({ paused: true })
+	// useGSAP(() => {
+	// 	tl.current = gsap.timeline({ paused: true })
 
-		tl.current.to(cardHeading.current, {
-			x: -200,
-			opacity: 0,
-			duration: 0.4,
-		})
-	})
+	// 	tl.current.to(cardHeading.current, {
+	// 		opacity: 0,
+	// 		duration: 0.3,
+	// 	})
+	// })
 
 	// useGSAP(() => {
 	// 	gsap.set(cardDescription.current, { x: 200, opacity: 0 })
 	// })
 
 	return (
-		<div className={styles.card} onMouseEnter={cardEnter} onMouseLeave={cardLeave}>
-			<div className={styles.cardHeading} ref={cardHeading}>
+		<div className={styles.card}>
+			<div className={styles.outerBorder}></div>
+
+			<div className={styles.cardHeading}>
 				<img src={image} alt="" />
 				<div className={styles.cardTitle}>{title}</div>
 			</div>
 
 			<div className={styles.cardDetails}>
-				{/* <div className={styles.description}>
-					{description}
-				</div> */}
+				<div className={styles.description}>{description}</div>
 			</div>
 		</div>
 	)

@@ -1,5 +1,5 @@
 .heading {
-    padding: 200px 100px;
+    padding: 200px 100px 100px 100px;
 }
 
 .heading p {
@@ -16,6 +16,7 @@
 }
 
 .card {
+    position: relative;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -28,6 +29,7 @@
     background-color: #f0f0f0;
     border-radius: 8px;
     overflow: hidden;
+    z-index: 1;
 }
 
 .cardHeading {
@@ -35,6 +37,8 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
+    z-index: 1;
 }
 
 .cardHeading > img {
@@ -43,8 +47,8 @@
 }
 
 .cardDetails {
-    position: relative;
     width: 100%;
+    z-index: 1;
 }
 
 .cardTitle {
@@ -55,6 +59,51 @@
 }
 
 .description {
-    /* margin-top: 12px; */
     text-align: center;
+    margin-top: 8px;
+    padding: 0 20px;
+}
+
+.outerBorder {
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    z-index: -1;
+}
+
+/* .innerBorder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+} */
+
+.card:hover .outerBorder {
+    opacity: 1;
+    animation: borderAnimation 0.5s ease forwards;
+}
+
+.card:hover {
+    background-color: #152042;
+}
+
+/* .card:hover .innerBorder {
+    animation: borderAnimation 0.5s ease forwards;
+} */
+
+@keyframes borderAnimation {
+    0% {
+        border-radius: 8px;
+    }
+    100% {
+        border-radius: 50px;
+    }
 }
