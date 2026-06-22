@@ -1,5 +1,5 @@
 .heading {
-    padding: 200px 100px 100px 100px;
+    padding: 100px 100px 100px 100px;
 }
 
 .bigText {
@@ -10,8 +10,71 @@
 
 .smallText {
     font-size: 2rem;
-    font-weight: 500;
+    font-weight: 600;
     margin-bottom: 80px;
     color: #555;
     /* text-indent: 10rem; */
+}
+
+.main {
+    display: flex;
+    gap: 40px;
+
+    padding: 0 100px 160px 100px;
+}
+
+.mainParagraph {
+    flex: 1;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #555;
+}
+.clientList {
+    flex: 2;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 80px;
+}
+
+.outerBorder {
+    
+    background-color: #152042;
+}
+
+.innerBorder {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 30px;
+    transition: opacity 0.3s ease;
+    background-color: #fff;
+}
+
+.innerBorder:hover {
+    animation: borderAnimation 0.3s forwards;
+}
+
+.clientList img, .clientList svg {
+    width: 550px;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+}
+
+.clientList p {
+    font-size: .8rem;
+    font-weight: 400;
+    color: #555;
+    padding-top: 10px;
+}
+
+@keyframes borderAnimation {
+    0% {
+        border-radius: 8px;
+    }
+    100% {
+        border-radius: 24px;
+    }
 }
