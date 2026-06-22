@@ -5,6 +5,7 @@ import Services from "./components/Services"
 import How from "./components/How"
 import WhyUs from "./components/WhyUs"
 import Clients from "./components/Clients"
+import Transition from "./components/Transition"
 
 function App() {
 	return (
@@ -14,6 +15,7 @@ function App() {
       		<Services />
 			<How />
 			<WhyUs />
+			<Transition />
 			<Clients />
 		</>
 	)
