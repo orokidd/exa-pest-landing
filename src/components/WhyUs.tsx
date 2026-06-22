@@ -6,8 +6,10 @@ import img4 from "../assets/img4.jpeg"
 import img5 from "../assets/img5.jpeg"
 import img6 from "../assets/img6.jpeg"
 
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import gsap from "gsap"
+import { SplitText } from "gsap/SplitText"
+import { useGSAP } from "@gsap/react"
 
 const whyUs = [
 	{
@@ -62,6 +64,7 @@ export default function WhyUs() {
 
 	const picture = useRef<HTMLDivElement | null>(null)
 	const headers = useRef<HTMLDivElement | null>(null)
+	const description = useRef<HTMLDivElement | null>(null)
 
 	const movePicture = (e: React.MouseEvent) => {
 		const titleRect = e.currentTarget.getBoundingClientRect()
@@ -78,17 +81,38 @@ export default function WhyUs() {
 		setActive(title)
 	}
 
-	useEffect(() => {
-		console.log(active)
-	})
+	useGSAP(() => {
+		if (!description.current) return
+
+		const split = new SplitText(description.current, {
+			type: "lines,words",
+		})
+
+		gsap.from(split.lines, {
+			y: 20,
+			opacity: 0,
+			stagger: 0.1,
+            delay: 0.2,
+			ease: "power3.out",
+		})
+
+		return () => {
+			split.revert()
+		}
+	}, [active])
 
 	return (
 		<div className={styles.container}>
 			<div className={styles.description}>
-				<p>{activeItem?.description}</p>
+				<p ref={description}>{activeItem?.description}</p>
 			</div>
 
 			<div className={styles.headers} ref={headers}>
+                <div className={styles.headerTexts}>
+                    <div className={styles.smallDot}></div>
+                    <p className={styles.whyWorkWithUs}>Why work with us</p>
+                </div>
+                
 				<div className={styles.titles}>
 					{whyUs.map((item) => (
 						<Title
@@ -102,7 +126,7 @@ export default function WhyUs() {
 					))}
 				</div>
 
-				<div className={styles.image} ref={picture}>
+				<div className={styles.imageContainer} ref={picture}>
 					{whyUs.map((item) => (
 						<img key={item.title} src={item.image} className={`${styles.img} ${active === item.title ? styles.imageActive : ""}`} alt="" />
 					))}

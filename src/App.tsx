@@ -4,6 +4,7 @@ import Hero from "./components/Hero"
 import Services from "./components/Services"
 import How from "./components/How"
 import WhyUs from "./components/WhyUs"
+import Clients from "./components/Clients"
 
 function App() {
 	return (
@@ -13,6 +14,7 @@ function App() {
       		<Services />
 			<How />
 			<WhyUs />
+			<Clients />
 		</>
 	)
 }
