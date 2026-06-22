@@ -7,7 +7,7 @@ import img4 from "../assets/clients-logo/plazabpn.jpg"
 
 export default function Clients() {
 	return (
-		<div>
+		<div className={styles.wrapper}>
 			<div className={styles.heading}>
 				{/* <p className={styles.smallText}>Our Approach</p> */}
 				<p className={styles.bigText}>
