@@ -44,7 +44,7 @@ function FAQItem({ question, answer, active, onClick }: { question: string; answ
 }
 
 export default function FAQ() {
-	const [activeIndex, setActiveIndex] = useState<number | null>(0)
+	const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
 	return (
 		<section className={styles.faq}>

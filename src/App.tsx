@@ -7,6 +7,7 @@ import WhyUs from "./components/WhyUs"
 import Clients from "./components/Clients"
 import Transition from "./components/Transition"
 import Faq from "./components/Faq"
+import Reviews from "./components/Reviews"
 
 function App() {
 	return (
@@ -18,6 +19,7 @@ function App() {
 			<WhyUs />
 			<Transition />
 			<Clients />
+			<Reviews />
 			<Faq />
 		</>
 	)

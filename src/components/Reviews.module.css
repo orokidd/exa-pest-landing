@@ -1,0 +1,72 @@
+.reviews {
+    display: flex;
+
+    padding: 100px 100px 100px 100px;
+    background-color: #ececec;
+}
+
+.aside {
+    flex: 1
+}
+
+.main {
+    flex: 1
+}
+
+.sideHeading {
+    font-size: 5rem;
+    font-weight: 500;
+    line-height: 1;   
+}
+
+.sideDescription {
+    max-width: 600px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #555;
+    margin-top: 40px;
+    line-height: 1.5;  
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 50px 60px;
+    background-color: #accff6;
+    border-radius: .5rem;
+    width: 80%;
+    min-height: 500px
+}
+
+.cardHeading > p {
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.cardFooter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logoWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 60px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    background-color: white;
+}
+
+.logoWrapper > img {
+    width: 34px;
+}
+
+.companyName {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
