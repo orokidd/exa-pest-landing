@@ -10,7 +10,9 @@
 }
 
 .main {
-    flex: 1
+    flex: 1;
+
+    position: relative;
 }
 
 .sideHeading {
@@ -29,6 +31,8 @@
 }
 
 .card {
+    position: absolute;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
