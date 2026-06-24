@@ -44,18 +44,19 @@ function ReviewCard({ review, logo, company, index }: { review: string; logo: st
 }
 
 export default function Reviews() {
-	const main = useRef<HTMLDivElement | null>(null)
+	const cardsContainer = useRef<HTMLDivElement | null>(null)
 
 	useGSAP(() => {
-		// This works too
-		// const cards = gsap.utils.toArray<HTMLDivElement>(`.${styles.card}`, main.current)
+		if (!cardsContainer.current) return
 
-		const cards = main.current?.children
+		const cards = Array.from(cardsContainer.current.children)
+		const rotations = [0, 4, 8]
 
-		if (!cards) return
-		gsap.set(cards[0], { rotation: 0 })
-		gsap.set(cards[1], { rotation: 4 })
-		gsap.set(cards[2], { rotation: 8 })
+		cards.forEach((card, index) => {
+			gsap.set(card, {
+				rotation: rotations[index],
+			})
+		})
 	})
 
 	return (
@@ -65,7 +66,7 @@ export default function Reviews() {
 				<p className={styles.sideDescription}>Discover firsthand experiences from our clients about their journey with Exa Pest Control into our collaboration, expertise, and results delivered.</p>
 			</div>
 
-			<div className={styles.main} ref={main}>
+			<div className={styles.main} ref={cardsContainer}>
 				{reviews.map((item, index) => (
 					<ReviewCard review={item.review} logo={item.logo} company={item.company} index={index} />
 				))}
