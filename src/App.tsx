@@ -8,6 +8,7 @@ import Clients from "./components/Clients"
 import Transition from "./components/Transition"
 import Faq from "./components/Faq"
 import Reviews from "./components/Reviews"
+import SellingPointLoop from "./components/SellingPointLoop"
 
 function App() {
 	return (
@@ -20,6 +21,7 @@ function App() {
 			<Transition />
 			<Clients />
 			<Reviews />
+			{/* <SellingPointLoop /> */}
 			<Faq />
 		</>
 	)

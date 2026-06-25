@@ -1,8 +1,12 @@
 .reviews {
-    display: flex;
-
-    padding: 100px 100px 100px 100px;
     background-color: #ececec;
+    padding: 100px 100px 100px 100px;
+}
+
+.topSection {
+    display: flex;    
+
+    min-height: 600px;
 }
 
 .aside {
@@ -28,6 +32,45 @@
     color: #555;
     margin-top: 40px;
     line-height: 1.5;  
+}
+
+.dataNumbers {
+    display: flex;
+    width: 100%;
+
+    overflow: hidden;
+}
+
+.dataItem {
+    padding: 0 80px;
+}
+
+.dataItem p {
+    text-align: center;
+}
+
+.itemHeading {
+    font-size: 4rem;
+    font-weight: 600;
+}
+
+.itemDetails {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.sideButton {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 1.2rem;
+    font-weight: 500;
+    border: 1px solid black;
+    padding: 26px;
+    margin-top: 80px;
+    min-width: 500px;
 }
 
 .card {
