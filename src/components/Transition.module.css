@@ -25,6 +25,7 @@
 	font-weight: 700;
 	color: #fff;
 	z-index: 1;
+	overflow: hidden;
 }
 
 .textContainer p {
@@ -49,5 +50,5 @@
     font-size: 1.2rem;
     color: white;
     margin: 120px auto 0 auto;
-    font-weight: 600;
+    font-weight: 500;
 }

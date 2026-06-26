@@ -93,16 +93,28 @@ export default function Reviews() {
 					<p className={styles.sideHeading}>What our clients say about our work</p>
 					<p className={styles.sideDescription}>Discover firsthand experiences from our clients about their journey with Exa Pest Control into our collaboration, expertise, and results delivered.</p>
 
-					<button className={styles.sideButton}>
-						<p>Get in touch</p>
-						<LucideArrow />
-					</button>
+					<div className={styles.outterButton}>
+						<div className={styles.innerButton}>
+							<p>Get in touch</p>
+							<LucideArrow />
+						</div>
+					</div>
 				</div>
 
-				<div className={styles.main} ref={cardsContainer}>
-					{reviews.map((item, index) => (
-						<ReviewCard review={item.review} logo={item.logo} company={item.company} index={index} />
-					))}
+				<div className={styles.main}>
+					<div className={styles.slidingCards} ref={cardsContainer}>
+						{reviews.map((item, index) => (
+							<ReviewCard review={item.review} logo={item.logo} company={item.company} index={index} />
+						))}
+					</div>
+
+					<div className={styles.staticCardContainer}>
+						<div className={styles.staticCard}>
+							<p className={styles.heading}>Inspired by our clients stories and ready to become the next one? Get in touch with us!</p>
+							<p className={styles.contact}>(+44) 207-4823-128 sales@fourmeta.com</p>
+							<p className={styles.address}>Unit 212, Second Floor, Nile Business Centre, 56-60 Nelson St, London E1 2DE</p>
+						</div>
+					</div>
 				</div>
 			</div>
 
@@ -124,13 +136,13 @@ export default function Reviews() {
 					</div>
 
 					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>24H</p>
-						<p className={styles.itemDetails}>Response</p>
+						<p className={styles.itemHeading}>100%</p>
+						<p className={styles.itemDetails}>Eco Friendly</p>
 					</div>
 
 					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>100%</p>
-						<p className={styles.itemDetails}>Eco Friendly</p>
+						<p className={styles.itemHeading}>24H</p>
+						<p className={styles.itemDetails}>Response</p>
 					</div>
 
 					<div className={styles.dataItem}>
@@ -149,13 +161,13 @@ export default function Reviews() {
 					</div>
 
 					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>24H</p>
-						<p className={styles.itemDetails}>Response</p>
+						<p className={styles.itemHeading}>100%</p>
+						<p className={styles.itemDetails}>Eco Friendly</p>
 					</div>
 
 					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>100%</p>
-						<p className={styles.itemDetails}>Eco Friendly</p>
+						<p className={styles.itemHeading}>24H</p>
+						<p className={styles.itemDetails}>Response</p>
 					</div>
 				</div>
 			</div>
