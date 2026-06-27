@@ -192,6 +192,7 @@ body {
 
   font-size: 1.5rem;
   padding-left: 60px;
+  font-weight: 500;
 }
 
 .text-3 {
@@ -201,4 +202,5 @@ body {
   font-size: 1.5rem;
   padding-left: 60px;
   align-self: end;
+  font-weight: 500;
 }
