@@ -34,7 +34,7 @@ function ReviewCard({ review, logo, company, index }: { review: string; logo: st
 	return (
 		<div className={`${styles.card} ${styles.numberIndex}`} key={index}>
 			<div className={styles.cardHeading}>
-				<p>{review}</p>
+				<p>“{review}”</p>
 			</div>
 
 			<div className={styles.cardFooter}>
