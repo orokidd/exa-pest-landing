@@ -88,13 +88,13 @@
 	z-index: -1;
 } */
 
-.card:hover {
+/* .card:hover {
 	border-radius: 50px;
 	background: #f0f0f0;
 	box-shadow:
 		20px 20px 60px #bebebe,
 		-20px -20px 60px #ffffff;
-}
+} */
 
 /* .card:hover .outerBorder {
 	opacity: 1;

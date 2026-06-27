@@ -1,7 +1,10 @@
 import styles from "./Transition.module.css"
 import img1 from "../assets/img13.jpeg"
+import img2 from "../assets/img8.jpeg"
+import img3 from "../assets/img9.jpeg"
+import img4 from "../assets/img15.jpeg"
 
-import { useRef } from "react"
+import { useRef, useEffect, useState } from "react"
 
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -9,53 +12,65 @@ import { useGSAP } from "@gsap/react"
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Transition() {
+	const [currentImage, setCurrentImage] = useState(0)
+	const images = [img1, img2, img3, img4];
+
 	const wrapper = useRef<HTMLDivElement | null>(null)
 	const paragraphOne = useRef<HTMLParagraphElement | null>(null)
 	const paragraphTwo = useRef<HTMLParagraphElement | null>(null)
 	const image = useRef<HTMLImageElement | null>(null)
 
-	// useGSAP(() => {
-	// 	gsap.from(paragraphOne.current, {
-	// 		scrollTrigger: wrapper.current, // start animation when ".box" enters the viewport
-	// 		x: -500,
-	// 	})
-
-	// 	gsap.from(paragraphTwo.current, {
-	// 		scrollTrigger: wrapper.current, // start animation when ".box" enters the viewport
-	// 		x: 500,
-	// 	})
-	// })
-
 	useGSAP(() => {
 		ScrollTrigger.create({
-  			trigger: wrapper.current,
+			trigger: wrapper.current,
 			start: "top top",
 			end: "+=1200",
 			pin: true,
-		});
-
-  		gsap.timeline({
-  			scrollTrigger: {
-				trigger: wrapper.current,
-				start: "top center",
-				scrub: true,
-  			}
 		})
-		.from(paragraphOne.current, {
-			x: -500,
-			duration: 2,
-			opacity: 0
-		}, 0) //starts at 0 second
-		.from(paragraphTwo.current, {
-			x: 500,
-			duration: 2,
-			opacity: 0
-		}, 0)
-		.from(image.current, {
-			scale: 0,
-			duration: 2,
-		}, 0)
-	});
+
+		gsap
+			.timeline({
+				scrollTrigger: {
+					trigger: wrapper.current,
+					start: "top center",
+					scrub: true,
+				},
+			})
+			.from(
+				paragraphOne.current,
+				{
+					x: -500,
+					duration: 2,
+					opacity: 0,
+				},
+				0,
+			) //starts at 0 second
+			.from(
+				paragraphTwo.current,
+				{
+					x: 500,
+					duration: 2,
+					opacity: 0,
+				},
+				0,
+			)
+			.from(
+				image.current,
+				{
+					scale: 0,
+					duration: 2,
+				},
+				0,
+			)
+	})
+
+	useEffect(() => {
+		const interval = setInterval(() => {
+			setCurrentImage((prev) => (prev + 1) % images.length)
+		}, 1000)
+
+		return () => clearInterval(interval)
+	}, [images.length])
 
 	return (
 		<div className={styles.mainWrapper} ref={wrapper}>
@@ -66,7 +81,7 @@ export default function Transition() {
 				</div>
 
 				<div className={styles.imageContainer} ref={image}>
-					<img src={img1} alt="" />
+					<img src={images[currentImage]} alt="" />
 				</div>
 			</div>
 
