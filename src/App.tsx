@@ -9,13 +9,15 @@ import Transition from "./components/Transition"
 import Faq from "./components/Faq"
 import Reviews from "./components/Reviews"
 import Blogs from "./components/Blogs"
+import Footer from "./components/Footer"
+import FooterEnd from "./components/FooterEnd"
 
 function App() {
 	return (
 		<>
 			<Navbar />
 			<Hero />
-      		<Services />
+			<Services />
 			<How />
 			<WhyUs />
 			<Transition />
@@ -23,6 +25,8 @@ function App() {
 			<Reviews />
 			<Faq />
 			<Blogs />
+			<Footer />
+			<FooterEnd />
 		</>
 	)
 }

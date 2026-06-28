@@ -1,0 +1,82 @@
+.footer {
+	padding: 120px 100px 160px 100px;
+}
+
+.footerMain {
+	display: flex;
+}
+
+.logo {
+    margin-bottom: 100px;
+}
+
+.logo img {
+	width: 60px;
+	aspect-ratio: 1/1;
+    cursor: pointer;
+    transition: all 0.3s ease
+}
+
+.logo img:hover {
+    filter: opacity(60%);
+}
+
+.left {
+	flex: 3;
+}
+
+.middle {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.right {
+	flex: 1;
+
+	padding-left: 120px;
+}
+
+.left p {
+	max-width: 600px;
+}
+
+.left > p:first-child {
+	font-size: 4rem;
+	font-weight: 500;
+}
+
+.left > p:last-child {
+	font-size: 1.2rem;
+	font-weight: 500;
+	color: #555;
+	margin-top: 12px;
+	max-width: 320px;
+}
+
+.middle p,
+.right p {
+	font-size: 1.4rem;
+	font-weight: 500;
+}
+
+.middle .heading,
+.right .heading {
+	color: #a3a3a3;
+}
+
+.socials {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.socialLink {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.socialLink:hover {
+    color: #555;
+}

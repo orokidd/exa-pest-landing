@@ -52,6 +52,7 @@
     font-size: 6rem;
     color: #848484;
     transition: color 0.3s ease;
+    mix-blend-mode: difference
 }
 
 .title:hover {
