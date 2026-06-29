@@ -27,7 +27,13 @@
 
 .logo img{
     width: 60px;
-    filter: opacity(50%);
+    filter: opacity(40%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logo img:hover{
+    filter: opacity(100%);
 }
 
 .logo p {
@@ -39,4 +45,15 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+.middle p, .right p {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.middle p:hover, .right p:hover {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
 }
