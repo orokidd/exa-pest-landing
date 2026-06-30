@@ -1,31 +1,66 @@
+.serviceHeading {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+
+	padding: 200px 100px 100px 100px;
+}
+
+.text1 {
+	grid-column: 1;
+	grid-row: 1 / 3; /* spans row 1 and row 2 */
+
+	font-size: 4rem;
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+.text2 {
+	grid-column: 2;
+	grid-row: 1;
+
+	font-size: 1.5rem;
+	padding-left: 60px;
+	font-weight: 500;
+}
+
+.text3 {
+	grid-column: 2;
+	grid-row: 2;
+
+	font-size: 1.5rem;
+	padding-left: 60px;
+	align-self: end;
+	font-weight: 500;
+}
+
 .cardsContainer {
-    position: relative;
+	position: relative;
 	display: flex;
-    overflow: hidden;
+	overflow: hidden;
 }
 
 .dragLabel {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 10;
-    opacity: 0;
+	position: fixed;
+	top: 0;
+	left: 0;
+	pointer-events: none;
+	z-index: 10;
+	opacity: 0;
 
-    padding: 24px;
-    aspect-ratio: 1/1;
-    border-radius: 50%;
-    background-color: #ffffffab;
-    color: #152042;
+	padding: 24px;
+	aspect-ratio: 1/1;
+	border-radius: 50%;
+	background-color: #ffffffab;
+	color: #152042;
 }
 
 .card {
-    perspective: 1000px;
-    z-index: 1;
+	perspective: 1000px;
+	z-index: 1;
 }
 
 .innerCard {
@@ -39,15 +74,15 @@
 	border-radius: 6px;
 	color: white;
 	overflow: hidden;
-    flex-shrink: 0;
-    transform-style: preserve-3d;
-    will-change: transform;
+	flex-shrink: 0;
+	transform-style: preserve-3d;
+	will-change: transform;
 }
 
 .cardTexts {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
 
 	padding: 40px;
 	min-height: 200px;
@@ -63,6 +98,10 @@
 	font-weight: 500;
 }
 
+.description {
+	font-size: 1rem;
+}
+
 .imageContainer {
 	height: 560px;
 }
@@ -71,4 +110,136 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+}
+
+@media screen and (max-width: 1400px) {
+	.text1 {
+		font-size: clamp(2rem, 5vw, 4rem);
+	}
+
+	.innerCard {
+		min-width: 500px;
+	}
+
+	.cardTexts {
+		min-height: 160px;
+	}
+
+	.title {
+		font-size: 2rem;
+	}
+
+	.description {
+		font-size: 0.8rem;
+	}
+
+	.imageContainer {
+		height: 400px;
+	}
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+	.serviceHeading {
+		padding: 100px 50px 50px 50px;
+	}
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+	.serviceHeading {
+		grid-template-columns: 1fr;
+		gap: 20px;
+
+		padding: 100px 24px 24px 24px;
+	}
+
+	.text1 {
+		grid-column: 1;
+		grid-row: 1; /* spans row 1 and row 2 */
+
+		font-size: clamp(2rem, 6vw, 5rem);
+	}
+
+	.text2 {
+		grid-column: 1;
+		grid-row: 2;
+
+		font-size: clamp(1rem, 3vw, 2rem);
+		padding-left: 0;
+	}
+
+	.text3 {
+		display: none;
+	}
+
+	.innerCard {
+		min-width: 500px;
+		margin: 14px;
+	}
+
+	.textGrid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+
+	.cardTexts {
+		padding: 30px;
+		min-height: 200px;
+	}
+
+	.title {
+		font-size: 3rem;
+	}
+
+	.description {
+		font-size: 1rem;
+	}
+
+	.imageContainer {
+		height: 400px;
+	}
+}
+
+@media (max-width: 600px) {
+	.innerCard {
+		min-width: 400px;
+		margin: 14px;
+	}
+
+    .title {
+		font-size: 2.6rem;
+	}
+
+    .description {
+		font-size: .9rem;
+	}
+
+	.imageContainer {
+		height: 360px;
+	}
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .innerCard {
+		min-width: 300px;
+	}
+
+	.cardTexts {
+		min-height: 150px;
+	}
+
+	.title {
+		font-size: 2rem;
+	}
+
+	.description {
+		font-size: .8rem;
+	}
+
+	.imageContainer {
+		height: 280px;
+	}
 }

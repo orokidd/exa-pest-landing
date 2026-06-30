@@ -1,0 +1,61 @@
+.navbar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	max-width: 1200px;
+	margin: 16px auto;
+
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+
+	border-radius: 60px;
+	padding: 16px 40px;
+	background-color: #f8f8f8;
+    font-weight: 500;
+    color: #3b3b3b;
+
+	z-index: 100;
+}
+
+.navLogoImg {
+	width: 80px;
+	height: auto;
+}
+
+.navLinks {
+	display: flex;
+	gap: 20px;
+}
+
+.navLinks p {
+    cursor: pointer;
+}
+
+.menuIcon {
+    display: none;
+
+	cursor: pointer;
+}
+
+@media screen and (max-width: 1220px) {
+    .navbar {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 680px) {
+    .menuIcon {
+        display: flex;
+    }
+
+    .navLinks {
+	    display: none
+    }
+
+    .contactLink {
+        display: none
+    }
+}

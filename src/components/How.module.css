@@ -36,10 +36,10 @@
 	padding: 20px;
 	background-color: #f7f7f7;
 	/* border-radius: 8px; */
-    border-radius: 50px;
+	border-radius: 50px;
 	overflow: hidden;
 	z-index: 1;
-    transition: all 0.3s ease-in-out;
+	transition: all 0.3s ease-in-out;
 }
 
 .cardHeading {
@@ -111,5 +111,27 @@
 	}
 	100% {
 		border-radius: 50px;
+	}
+}
+
+@media screen and (max-width: 1330px) {
+	.bigText {
+		font-size: 3rem;
+	}
+
+	.card {
+		min-width: 200px;
+		min-height: 400px;
+	}
+}
+
+@media screen and (max-width: 1100px) {
+	.cardsContainer {
+		flex-wrap: wrap;
+	}
+
+	.card {
+		min-width: 240px;
+		min-height: 400px;
 	}
 }
