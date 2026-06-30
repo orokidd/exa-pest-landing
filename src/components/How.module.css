@@ -114,24 +114,67 @@
 	}
 }
 
-@media screen and (max-width: 1330px) {
+@media screen and (max-width: 1400px) {
+	.heading {
+		padding: 100px 50px;
+	}
+
 	.bigText {
 		font-size: 3rem;
 	}
 
+	.cardsContainer {
+		gap: 20px;
+		padding: 0 50px 100px 50px;
+	}
+
 	.card {
-		min-width: 200px;
+		min-width: 250px;
 		min-height: 400px;
 	}
 }
 
-@media screen and (max-width: 1100px) {
+/* Laptops */
+@media (max-width: 1280px) {
+	.heading {
+		padding: 100px 50px 50px 50px;
+	}
+
 	.cardsContainer {
 		flex-wrap: wrap;
 	}
+}
 
-	.card {
-		min-width: 240px;
-		min-height: 400px;
+/* Tablets */
+@media (max-width: 1024px) {
+	.bigText {
+		font-size: clamp(1.5rem, 6vw, 3rem);
 	}
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+	.smallText {
+		font-size: 1.4rem;
+		margin-bottom: 40px;
+		/* text-indent: 10rem; */
+	}
+
+	.bigText {
+		text-indent: 2rem;
+	}
+
+	.heading {
+		padding: 100px 24px 50px 24px;
+	}
+
+	.cardsContainer {
+		gap: 20px;
+		padding: 0 24px 100px 24px;
+	}
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+	
 }

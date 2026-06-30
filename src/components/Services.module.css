@@ -1,36 +1,35 @@
 .serviceHeading {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-
-	padding: 200px 100px 100px 100px;
+	padding: 200px 100px 100px;
 }
 
 .text1 {
 	grid-column: 1;
-	grid-row: 1 / 3; /* spans row 1 and row 2 */
+	grid-row: 1 / 3;
 
 	font-size: 4rem;
 	font-weight: 400;
 	line-height: 1.2;
 }
 
-.text2 {
+/* Shared styles */
+.text2,
+.text3 {
 	grid-column: 2;
-	grid-row: 1;
 
 	font-size: 1.5rem;
-	padding-left: 60px;
 	font-weight: 500;
+	padding-left: 60px;
+}
+
+.text2 {
+	grid-row: 1;
 }
 
 .text3 {
-	grid-column: 2;
 	grid-row: 2;
-
-	font-size: 1.5rem;
-	padding-left: 60px;
 	align-self: end;
-	font-weight: 500;
 }
 
 .cardsContainer {
@@ -40,22 +39,24 @@
 }
 
 .dragLabel {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 10;
+
 	display: flex;
 	justify-content: center;
 	align-items: center;
 
-	position: fixed;
-	top: 0;
-	left: 0;
-	pointer-events: none;
-	z-index: 10;
-	opacity: 0;
-
 	padding: 24px;
-	aspect-ratio: 1/1;
+	aspect-ratio: 1;
 	border-radius: 50%;
-	background-color: #ffffffab;
+
+	background: #ffffffab;
 	color: #152042;
+
+	opacity: 0;
+	pointer-events: none;
 }
 
 .card {
@@ -66,15 +67,16 @@
 .innerCard {
 	display: flex;
 	flex-direction: column;
-	flex: 1;
+	flex-shrink: 0;
 
 	min-width: 680px;
-	background-color: #152042;
 	margin: 20px;
 	border-radius: 6px;
-	color: white;
+
+	background: #152042;
+	color: #fff;
+
 	overflow: hidden;
-	flex-shrink: 0;
 	transform-style: preserve-3d;
 	will-change: transform;
 }
@@ -112,7 +114,11 @@
 	object-fit: cover;
 }
 
-@media screen and (max-width: 1400px) {
+@media (max-width: 1400px) {
+	.serviceHeading {
+		padding: 100px 50px 50px;
+	}
+
 	.text1 {
 		font-size: clamp(2rem, 5vw, 4rem);
 	}
@@ -138,26 +144,21 @@
 	}
 }
 
-/* Tablets */
 @media (max-width: 1024px) {
 	.serviceHeading {
-		padding: 100px 50px 50px 50px;
+		padding: 100px 50px 50px;
 	}
 }
 
-/* Mobile */
 @media (max-width: 768px) {
 	.serviceHeading {
 		grid-template-columns: 1fr;
 		gap: 20px;
-
-		padding: 100px 24px 24px 24px;
+		padding: 100px 24px 24px;
 	}
 
 	.text1 {
-		grid-column: 1;
-		grid-row: 1; /* spans row 1 and row 2 */
-
+		grid-row: 1;
 		font-size: clamp(2rem, 6vw, 5rem);
 	}
 
@@ -165,8 +166,8 @@
 		grid-column: 1;
 		grid-row: 2;
 
-		font-size: clamp(1rem, 3vw, 2rem);
 		padding-left: 0;
+		font-size: clamp(1rem, 3vw, 2rem);
 	}
 
 	.text3 {
@@ -174,12 +175,10 @@
 	}
 
 	.innerCard {
-		min-width: 500px;
 		margin: 14px;
 	}
 
 	.textGrid {
-		display: grid;
 		grid-template-columns: 1fr;
 		gap: 10px;
 	}
@@ -196,24 +195,23 @@
 	.description {
 		font-size: 1rem;
 	}
-
-	.imageContainer {
-		height: 400px;
-	}
 }
 
 @media (max-width: 600px) {
-	.innerCard {
-		min-width: 400px;
-		margin: 14px;
+	.serviceHeading {
+		padding: 50px 24px 24px;
 	}
 
-    .title {
+	.innerCard {
+		min-width: 400px;
+	}
+
+	.title {
 		font-size: 2.6rem;
 	}
 
-    .description {
-		font-size: .9rem;
+	.description {
+		font-size: 0.9rem;
 	}
 
 	.imageContainer {
@@ -221,9 +219,8 @@
 	}
 }
 
-/* Small phones */
 @media (max-width: 480px) {
-    .innerCard {
+	.innerCard {
 		min-width: 300px;
 	}
 
@@ -236,7 +233,7 @@
 	}
 
 	.description {
-		font-size: .8rem;
+		font-size: 0.8rem;
 	}
 
 	.imageContainer {
