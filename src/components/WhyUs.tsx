@@ -6,6 +6,8 @@ import img4 from "../assets/img4.jpeg"
 import img5 from "../assets/img5.jpeg"
 import img6 from "../assets/img6.jpeg"
 
+import { ArrowRight, ArrowLeft } from '../assets/icons.jsx'
+
 import { useRef, useState } from "react"
 import gsap from "gsap"
 import { SplitText } from "gsap/SplitText"
@@ -20,7 +22,7 @@ const whyUs = [
 	},
 	{
 		image: img2,
-		title: "Licensed Technicians",
+		title: "Fully Licensed",
 		description:
 			"Sollicitudin sagittis tristique molestie integer pretium varius conubia vel. Orci vulputate tempor hac senectus sem donec nunc purus ad metus quam platea praesent nec nibh. Hendrerit porttitor interdum imperdiet tristique viverra metus tempus tristique pulvinar dui tempus.",
 	},
@@ -32,7 +34,7 @@ const whyUs = [
 	},
 	{
 		image: img4,
-		title: "Safety Certificates",
+		title: "Safety Certificate",
 		description:
 			"Blandit faucibus finibus duis accumsan etiam blandit pellentesque et ultricies viverra risus venenatis praesent. Venenatis habitasse praesent erat blandit sapien maecenas lobortis molestie bibendum. Sem potenti vel interdum hendrerit cras blandit ac pulvinar.",
 	},
@@ -58,9 +60,14 @@ function Title({ text, active, mouseEnter }: { text: string; active: boolean; mo
 	)
 }
 
+function SelectionBar({ active }: { active: boolean }) {
+	return <div className={`${styles.bar} ${active ? styles.activeBar : ""}`}></div>
+}
+
 export default function WhyUs() {
 	const [active, setActive] = useState<string>("Experience")
 	const activeItem = whyUs.find((item) => item.title === active)
+	const activeIndex = whyUs.findIndex((item) => item.title === active)
 
 	const picture = useRef<HTMLDivElement | null>(null)
 	const headers = useRef<HTMLDivElement | null>(null)
@@ -92,7 +99,7 @@ export default function WhyUs() {
 			y: 20,
 			opacity: 0,
 			stagger: 0.1,
-            delay: 0.2,
+			delay: 0.2,
 			ease: "power3.out",
 		})
 
@@ -104,15 +111,31 @@ export default function WhyUs() {
 	return (
 		<div className={styles.container}>
 			<div className={styles.description}>
-				<p ref={description}>{activeItem?.description}</p>
+				<div className={styles.selections}>
+					{whyUs.map((item) => (
+						<SelectionBar active={active === item.title} key={item.title} />
+					))}
+				</div>
+
+				<div className={styles.buttonsContainer}>
+					<div className={styles.buttons}>
+						<ArrowLeft />
+						<ArrowRight />
+					</div>
+
+					<div className={styles.indicator}>
+						<p>0{activeIndex + 1} / 0{whyUs.length}</p>
+					</div>
+				</div>
+				<p className={styles.descriptionText} ref={description}>{activeItem?.description}</p>
 			</div>
 
 			<div className={styles.headers} ref={headers}>
-                <div className={styles.headerTexts}>
-                    <div className={styles.smallDot}></div>
-                    <p className={styles.whyWorkWithUs}>Why work with us</p>
-                </div>
-                
+				<div className={styles.headerTexts}>
+					<div className={styles.smallDot}></div>
+					<p className={styles.whyWorkWithUs}>Why work with us</p>
+				</div>
+
 				<div className={styles.titles}>
 					{whyUs.map((item) => (
 						<Title
@@ -122,6 +145,7 @@ export default function WhyUs() {
 								changeActive(item.title)
 							}}
 							active={active === item.title}
+							key={item.title}
 						/>
 					))}
 				</div>
