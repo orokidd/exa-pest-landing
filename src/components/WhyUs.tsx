@@ -6,7 +6,7 @@ import img4 from "../assets/img4.jpeg"
 import img5 from "../assets/img5.jpeg"
 import img6 from "../assets/img6.jpeg"
 
-import { ArrowRight, ArrowLeft } from '../assets/icons.jsx'
+import { ArrowRight, ArrowLeft } from "../assets/icons.jsx"
 
 import { useRef, useState } from "react"
 import gsap from "gsap"
@@ -88,6 +88,16 @@ export default function WhyUs() {
 		setActive(title)
 	}
 
+	const nextButton = () => {
+		const nextIndex = (activeIndex + 1) % whyUs.length
+		setActive(whyUs[nextIndex].title)
+	}
+
+	const prevButton = () => {
+		const prevIndex = (activeIndex - 1 + whyUs.length) % whyUs.length
+		setActive(whyUs[prevIndex].title)
+	}
+
 	useGSAP(() => {
 		if (!description.current) return
 
@@ -110,7 +120,7 @@ export default function WhyUs() {
 
 	return (
 		<div className={styles.container}>
-			<div className={styles.description}>
+			<div className={styles.side}>
 				<div className={styles.selections}>
 					{whyUs.map((item) => (
 						<SelectionBar active={active === item.title} key={item.title} />
@@ -119,15 +129,24 @@ export default function WhyUs() {
 
 				<div className={styles.buttonsContainer}>
 					<div className={styles.buttons}>
-						<ArrowLeft />
-						<ArrowRight />
+						<button onClick={prevButton}>
+							<ArrowLeft />
+						</button>
+
+						<button onClick={nextButton}>
+							<ArrowRight />
+						</button>
 					</div>
 
 					<div className={styles.indicator}>
-						<p>0{activeIndex + 1} / 0{whyUs.length}</p>
+						<p>
+							0{activeIndex + 1} / 0{whyUs.length}
+						</p>
 					</div>
 				</div>
-				<p className={styles.descriptionText} ref={description}>{activeItem?.description}</p>
+				<p className={styles.descriptionText} ref={description}>
+					{activeItem?.description}
+				</p>
 			</div>
 
 			<div className={styles.headers} ref={headers}>
