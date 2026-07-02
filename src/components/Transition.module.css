@@ -79,11 +79,23 @@
 	.textContainer {
 		font-size: 6rem;
 	}
+
+	.paragraph {
+		max-width: 360px;
+		font-size: 1rem;
+		margin: 120px auto 0 auto;
+	}
 }
 
 /* Small phones */
 @media (max-width: 480px) {
 	.textContainer {
 		font-size: 4rem;
+	}
+
+	.paragraph {
+		max-width: 300px;
+		font-size: 1rem;
+		margin: 120px auto 0 auto;
 	}
 }
