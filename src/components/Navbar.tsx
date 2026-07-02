@@ -1,11 +1,38 @@
 import companyLogo from "../assets/exa-logo.png"
 import styles from "./Navbar.module.css"
-import { NavMenu } from '../assets/icons.jsx'
+import { NavMenu } from "../assets/icons.jsx"
+import { useEffect, useRef, useState } from "react"
 
 export default function Navbar() {
+	const [hidden, setHidden] = useState(false)
+	const lastScrollY = useRef(0)
+
+	useEffect(() => {
+		const handleScroll = () => {
+			const currentScrollY = window.scrollY
+
+			// Always show near the top
+			if (currentScrollY < 100) {
+				setHidden(false)
+			} else if (currentScrollY > lastScrollY.current) {
+				// Scrolling down
+				setHidden(true)
+			} else {
+				// Scrolling up
+				setHidden(false)
+			}
+
+			lastScrollY.current = currentScrollY
+		}
+
+		window.addEventListener("scroll", handleScroll)
+
+		return () => window.removeEventListener("scroll", handleScroll)
+	}, [])
+
 	return (
 		<div className={styles.navWrapper}>
-			<nav className={styles.navbar}>
+			<nav className={`${styles.navbar} ${hidden ? styles.hidden : ""}`}>
 				<div className="nav-logo">
 					<img src={companyLogo} className={styles.navLogoImg} alt="Exa Pest Logo" />
 				</div>

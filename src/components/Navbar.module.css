@@ -16,8 +16,13 @@
 	background-color: #f8f8f8;
     font-weight: 500;
     color: #3b3b3b;
+	transition: all 0.3s ease;
 
 	z-index: 100;
+}
+
+.hidden {
+    transform: translateY(-200%);
 }
 
 .navLogoImg {
