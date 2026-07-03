@@ -8,6 +8,7 @@ import { LucideArrow } from "../assets/icons.jsx"
 import { useRef } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
+import { useDevice } from "../helper/useDevice"
 
 // @ts-expect-error - helper is a plain JS module without types
 import horizontalLoop from "../helper/horizontalLoop"
@@ -15,32 +16,51 @@ import horizontalLoop from "../helper/horizontalLoop"
 const reviews = [
 	{
 		company: "Tribun Kaltim",
-		review: "As expected from the team, the project was completed on time and we launched the website earlier than expected",
+		review: "As expected from the team, the project was completed on time and we launched the website earlier than expected.",
 		logo: client3,
 	},
 	{
 		company: "Ramayana",
-		review: "As expected from the team, the project was completed on time and we launched the website earlier than expected",
+		review: "As expected from the team, the project was completed on time and we launched the website earlier than expected.",
 		logo: client2,
 	},
 	{
 		company: "Plaza Balikpapan",
-		review: "As expected from the team, the project was completed on time and we launched the website earlier than expected",
+		review: "As expected from the team, the project was completed on time and we launched the website earlier than expected.",
 		logo: client1,
 	},
 ]
 
-function ReviewCard({ review, logo, company, index }: { review: string; logo: string; company: string; index: number }) {
+const stats = [
+	{ value: "100+", label: "Properties Protected" },
+	{ value: "15+", label: "Years of Experience" },
+	{ value: "1M+", label: "Pests Eradicated" },
+	{ value: "100%", label: "Eco Friendly" },
+	{ value: "24H", label: "Response Time" },
+]
+
+const contactInfo = {
+	heading: "Inspired by our clients' stories and ready to become the next one? Get in touch with us!",
+	contact: "(+44) 207-4823-128 sales@fourmeta.com",
+	address: "Unit 212, Second Floor, Nile Business Centre, 56-60 Nelson St, London E1 2DE",
+}
+
+const CARD_ROTATIONS = [20, -40, 50]
+const SCROLL_DISTANCE = 850
+const LOOP_SPEED = 0.5
+
+function ReviewCard({ review, logo, company }: { review: string; logo: string; company: string }) {
 	return (
-		<div className={`${styles.card} ${styles.numberIndex}`} key={index}>
+		<div className={styles.card}>
 			<div className={styles.cardHeading}>
 				<p>“{review}”</p>
 			</div>
 
 			<div className={styles.cardFooter}>
 				<div className={styles.logoWrapper}>
-					<img src={logo} alt="" />
+					<img src={logo} alt={company} />
 				</div>
+
 				<p className={styles.companyName}>{company}</p>
 			</div>
 		</div>
@@ -52,18 +72,19 @@ export default function Reviews() {
 	const reviewsContainer = useRef<HTMLDivElement | null>(null)
 	const loopContainer = useRef<HTMLDivElement | null>(null)
 
+	const { isMobile, isTablet, isDesktop } = useDevice();
+
+	const getScrollDistance = () => {
+		if (isMobile) return 1200;
+		if (isTablet) return 1000;
+		if (isDesktop) return 850;
+		return 850; // Default value if none of the conditions match
+	}
+
 	useGSAP(() => {
 		if (!cardsContainer.current) return
 
 		const cards = Array.from(cardsContainer.current.children)
-		// const setY = [0, 40, 80]
-		const rotation = [20, -40, 50]
-
-		// cards.forEach((card, index) => {
-		// 	gsap.set(card, {
-		// 		y: -setY[index],
-		// 	})
-		// })
 
 		const tl = gsap.timeline({
 			scrollTrigger: {
@@ -76,12 +97,15 @@ export default function Reviews() {
 		})
 
 		cards.reverse().forEach((card, index) => {
-			tl.to(card, { y: -850, rotate: rotation[index] })
+			tl.to(card, {
+				y: -getScrollDistance(),
+				rotate: CARD_ROTATIONS[index],
+			})
 		})
 
 		horizontalLoop(loopContainer.current?.children, {
 			repeat: -1,
-			speed: 0.5,
+			speed: LOOP_SPEED,
 			paused: false,
 		})
 	})
@@ -91,6 +115,7 @@ export default function Reviews() {
 			<div className={styles.topSection}>
 				<div className={styles.aside}>
 					<p className={styles.sideHeading}>What our clients say about our work</p>
+
 					<p className={styles.sideDescription}>Discover firsthand experiences from our clients about their journey with Exa Pest Control into our collaboration, expertise, and results delivered.</p>
 
 					<div className={styles.outterButton}>
@@ -103,16 +128,16 @@ export default function Reviews() {
 
 				<div className={styles.main}>
 					<div className={styles.slidingCards} ref={cardsContainer}>
-						{reviews.map((item, index) => (
-							<ReviewCard review={item.review} logo={item.logo} company={item.company} index={index} />
+						{reviews.map(({ company, review, logo }) => (
+							<ReviewCard key={company} company={company} review={review} logo={logo} />
 						))}
 					</div>
 
 					<div className={styles.staticCardContainer}>
 						<div className={styles.staticCard}>
-							<p className={styles.heading}>Inspired by our clients stories and ready to become the next one? Get in touch with us!</p>
-							<p className={styles.contact}>(+44) 207-4823-128 sales@fourmeta.com</p>
-							<p className={styles.address}>Unit 212, Second Floor, Nile Business Centre, 56-60 Nelson St, London E1 2DE</p>
+							<p className={styles.heading}>{contactInfo.heading}</p>
+							<p className={styles.contact}>{contactInfo.contact}</p>
+							<p className={styles.address}>{contactInfo.address}</p>
 						</div>
 					</div>
 				</div>
@@ -120,55 +145,13 @@ export default function Reviews() {
 
 			<div className={styles.bottomSection}>
 				<div className={styles.dataNumbers} ref={loopContainer}>
-					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>100+</p>
-						<p className={styles.itemDetails}>Properties Protected</p>
-					</div>
-
-					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>15+</p>
-						<p className={styles.itemDetails}>Years of Experience</p>
-					</div>
-
-					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>1M+</p>
-						<p className={styles.itemDetails}>Pests Eradicated</p>
-					</div>
-
-					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>100%</p>
-						<p className={styles.itemDetails}>Eco Friendly</p>
-					</div>
-
-					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>24H</p>
-						<p className={styles.itemDetails}>Response</p>
-					</div>
-
-					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>100+</p>
-						<p className={styles.itemDetails}>Properties Protected</p>
-					</div>
-
-					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>15+</p>
-						<p className={styles.itemDetails}>Years of Experience</p>
-					</div>
-
-					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>1M+</p>
-						<p className={styles.itemDetails}>Pests Eradicated</p>
-					</div>
-
-					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>100%</p>
-						<p className={styles.itemDetails}>Eco Friendly</p>
-					</div>
-
-					<div className={styles.dataItem}>
-						<p className={styles.itemHeading}>24H</p>
-						<p className={styles.itemDetails}>Response</p>
-					</div>
+					{/* Data into array twice */}
+					{[...stats, ...stats].map((item, index) => (
+						<div className={styles.dataItem} key={`${item.label}-${index}`}>
+							<p className={styles.itemHeading}>{item.value}</p>
+							<p className={styles.itemDetails}>{item.label}</p>
+						</div>
+					))}
 				</div>
 			</div>
 		</div>
