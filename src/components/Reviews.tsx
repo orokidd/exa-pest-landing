@@ -3,7 +3,7 @@ import styles from "./Reviews.module.css"
 import client1 from "../assets/clients-logo/logoipsum-381.png"
 import client2 from "../assets/clients-logo/logoipsum-248.png"
 import client3 from "../assets/clients-logo/logoipsum-363.png"
-import { LucideArrow } from "../assets/icons.jsx"
+import { LucideArrow } from "../assets/icons.tsx"
 
 import { useRef } from "react"
 import gsap from "gsap"

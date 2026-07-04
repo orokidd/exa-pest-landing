@@ -6,7 +6,7 @@ import img4 from "../assets/img4.jpeg"
 import img5 from "../assets/img5.jpeg"
 import img6 from "../assets/img6.jpeg"
 
-import { ArrowRight, ArrowLeft } from "../assets/icons.jsx"
+import { ArrowRight, ArrowLeft } from "../assets/icons.tsx"
 
 import { useRef, useState } from "react"
 import gsap from "gsap"

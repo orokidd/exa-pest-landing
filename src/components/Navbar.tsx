@@ -1,6 +1,6 @@
 import companyLogo from "../assets/exa-logo.png"
 import styles from "./Navbar.module.css"
-import { NavMenu } from "../assets/icons.jsx"
+import { NavMenu } from "../assets/icons.tsx"
 import { useEffect, useRef, useState } from "react"
 
 export default function Navbar() {

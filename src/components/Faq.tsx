@@ -1,5 +1,6 @@
 import { useState } from "react"
 import styles from "./Faq.module.css"
+import { LucideArrow } from "../assets/icons.tsx"
 
 const faqs = [
 	{
@@ -56,7 +57,14 @@ export default function FAQ() {
 
                 <div className={styles.contactContainer}>
                     <p>Got more questions?</p>
-                    <button>Call us now</button>
+					<p>Chat with us.</p>
+
+                    <div className={styles.outterButton}>
+						<div className={styles.innerButton}>
+							<p>Book a call now</p>
+							<LucideArrow />
+						</div>
+					</div>
                 </div>
             </div>
 
