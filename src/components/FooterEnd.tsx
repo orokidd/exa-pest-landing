@@ -16,7 +16,7 @@ export default function FooterEnd() {
 			</div>
 
 			<div className={styles.middle}>
-				<h2>Navigations</h2>
+				<h2 className={styles.heading}>Navigations</h2>
 				<p>Services</p>
 				<p>About Us</p>
 				<p>News</p>
@@ -24,7 +24,7 @@ export default function FooterEnd() {
 			</div>
 
 			<div className={styles.right}>
-				<h2>Legal</h2>
+				<h2 className={styles.heading}>Legal</h2>
 				<p>Terms and Conditions</p>
 				<p>Cookie Declaration</p>
 				<p>Privacy Policy</p>

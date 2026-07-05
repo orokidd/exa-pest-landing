@@ -171,13 +171,13 @@
 		padding: 0 0 40px 0;
 	}
 
-    .headingRight {
+	.headingRight {
 		margin-top: 40px;
 	}
 
 	.text2 {
 		max-width: 500px;
-        line-height: 1.5;
+		line-height: 1.5;
 	}
 
 	.text2,
@@ -192,6 +192,11 @@
 	.thumbnail {
 		min-height: 250px;
 		max-height: 250px;
+	}
+
+	.detailsFooter {
+		margin-top: 40px;
+		font-size: 0.8rem;
 	}
 }
 
