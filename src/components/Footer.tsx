@@ -26,7 +26,7 @@ export default function Footer() {
 					</div>
 
 					<div className={styles.address}>
-						<p className={styles.heading}>Jl. Padat Karya Rt. 20 No. 07 Kec. Balikpapan Utara Kel. Batu Ampar</p>
+						<p className={styles.heading}>Jl. Padat Karya Rt. 20 No. 07 Kel. Batu Ampar Kec. Balikpapan Utara</p>
 					</div>
 				</div>
 

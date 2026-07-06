@@ -165,7 +165,7 @@
 	}
 
 	.heading {
-		padding: 100px 24px 50px 24px;
+		padding: 60px 24px 50px 24px;
 	}
 
 	.cardsContainer {
@@ -176,5 +176,13 @@
 
 /* Small phones */
 @media (max-width: 480px) {
-	
+	.heading {
+		padding: 40px 24px 40px 24px;
+	}
+
+	.card {
+		min-width: 300px;
+		min-height: 360px;
+		padding: 20px;
+	}
 }

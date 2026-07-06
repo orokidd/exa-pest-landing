@@ -41,8 +41,8 @@ const stats = [
 
 const contactInfo = {
 	heading: "Inspired by our clients' stories and ready to become the next one? Get in touch with us!",
-	contact: "(+44) 207-4823-128 sales@fourmeta.com",
-	address: "Unit 212, Second Floor, Nile Business Centre, 56-60 Nelson St, London E1 2DE",
+	contact: "(+62) 853 8771 1288 exapest@gmail.com",
+	address: "Jl. Padat Karya Rt. 20 No. 07 Kel. Batu Ampar Kec. Balikpapan Utara",
 }
 
 const CARD_ROTATIONS = [20, -40, 50]
