@@ -11,11 +11,16 @@ import Reviews from "./components/Reviews"
 import Blogs from "./components/Blogs"
 import Footer from "./components/Footer"
 import FooterEnd from "./components/FooterEnd"
+import MobileNav from "./components/MobileNav"
+import { useState } from "react"
 
 function App() {
+	const [isMenuOpen, setIsMenuOpen] = useState(false)
+
 	return (
 		<>
-			<Navbar />
+			<MobileNav isOpen={isMenuOpen} closeMenu={() => setIsMenuOpen(false)} />
+			<Navbar openMenu={() => setIsMenuOpen(true)} />
 			<Hero />
 			<Services />
 			<How />

@@ -16,10 +16,11 @@ export default function Hero() {
 					Fast, safe, and guaranteed results.
 				</p>
 
-				<div className={styles.heroButton}>
+				
+			</div>
+			<div className={styles.heroButton}>
 					<p>Get Free Inspection</p>
 				</div>
-			</div>
 		</div>
 	)
 }

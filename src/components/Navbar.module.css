@@ -52,6 +52,15 @@
 }
 
 @media screen and (max-width: 680px) {
+	.navbar {
+        width: 100%;
+		margin: 0 auto;
+		border-radius: 0;
+		background: none;
+		backdrop-filter: blur(10px);
+		padding: 14px 24px;
+    }
+
     .menuIcon {
         display: flex;
     }

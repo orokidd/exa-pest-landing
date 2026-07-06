@@ -3,7 +3,11 @@ import styles from "./Navbar.module.css"
 import { NavMenu } from "../assets/icons.tsx"
 import { useEffect, useRef, useState } from "react"
 
-export default function Navbar() {
+type NavbarProps = {
+	openMenu: () => void
+}
+
+export default function Navbar({ openMenu }: NavbarProps) {
 	const [hidden, setHidden] = useState(false)
 	const lastScrollY = useRef(0)
 
@@ -45,7 +49,7 @@ export default function Navbar() {
 					<button>Contact Us</button>
 				</div>
 
-				<div className={styles.menuIcon}>
+				<div className={styles.menuIcon} onClick={openMenu}>
 					<NavMenu />
 				</div>
 			</nav>
