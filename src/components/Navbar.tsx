@@ -1,15 +1,25 @@
 import companyLogo from "../assets/exa-logo.png"
 import styles from "./Navbar.module.css"
-import { NavMenu } from "../assets/icons.tsx"
+import { NavMenu, NavClose } from "../assets/icons.tsx"
 import { useEffect, useRef, useState } from "react"
 
 type NavbarProps = {
 	openMenu: () => void
+	closeMenu: () => void
+	isOpen: boolean
 }
 
-export default function Navbar({ openMenu }: NavbarProps) {
+export default function Navbar({ openMenu, closeMenu, isOpen }: NavbarProps) {
 	const [hidden, setHidden] = useState(false)
 	const lastScrollY = useRef(0)
+
+	const handleMenuClick = () => {
+		if (isOpen) {
+			closeMenu()
+		} else {
+			openMenu()
+		}
+	}
 
 	useEffect(() => {
 		const handleScroll = () => {
@@ -49,8 +59,8 @@ export default function Navbar({ openMenu }: NavbarProps) {
 					<button>Contact Us</button>
 				</div>
 
-				<div className={styles.menuIcon} onClick={openMenu}>
-					<NavMenu />
+				<div className={styles.menuIcon} onClick={handleMenuClick}>
+					{isOpen ? <NavClose /> : <NavMenu />}
 				</div>
 			</nav>
 		</div>

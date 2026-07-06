@@ -11,8 +11,8 @@ export default function MobileNav({ isOpen, closeMenu }: MobileMenuProps) {
 			<div className={styles.mobileNavLinks} onClick={(e) => e.stopPropagation()}>
 				<a href="#services">Services</a>
 				<a href="#about">About</a>
-				<a href="#contact">News</a>
-                <a href="#contact">Contact</a>
+				<a href="#news">News</a>
+				<a href="#contact">Contact</a>
 			</div>
 		</div>
 	)

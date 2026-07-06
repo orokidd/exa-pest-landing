@@ -20,7 +20,7 @@ function App() {
 	return (
 		<>
 			<MobileNav isOpen={isMenuOpen} closeMenu={() => setIsMenuOpen(false)} />
-			<Navbar openMenu={() => setIsMenuOpen(true)} />
+			<Navbar openMenu={() => setIsMenuOpen(true)} closeMenu={() => setIsMenuOpen(false)} isOpen={isMenuOpen}/>
 			<Hero />
 			<Services />
 			<How />
