@@ -41,12 +41,12 @@
 }
 
 .heroButton {
-	position: absolute;
+	/* position: absolute;
 	bottom: 80px;
 	left: 50%;
-	transform: translateX(-50%);
+	transform: translateX(-50%); */
 
-	/* margin-top: 40px; */
+	margin-top: 40px;
 	padding: 16px 32px;
 	border-radius: 30px;
 	background-color: #152042;
@@ -68,10 +68,33 @@
 	}
 
 	.heroButton {
-		margin-top: 40px;
-		padding: 16px 32px;
-
 		font-size: 1rem;
-		font-weight: 500;
+	}
+}
+
+@media screen and (max-width: 680px) {
+	.heroText {
+		top: 60%;
+		left: 0;
+		transform: none;
+
+		justify-content: start;
+		align-items: start;
+
+		padding: 0 20px;
+	}
+
+	.bigText,
+	.smallText {
+		text-align: start;
+	}
+
+	.bigText {
+		font-size: clamp(2.2rem, 8vw, 5rem);
+	}
+
+	.smallText {
+		font-size: clamp(0.8rem, 2.6vw, 2rem);
+		margin-top: 10px;
 	}
 }
