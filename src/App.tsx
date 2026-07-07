@@ -12,6 +12,7 @@ import Blogs from "./components/Blogs"
 import Footer from "./components/Footer"
 import FooterEnd from "./components/FooterEnd"
 import MobileNav from "./components/MobileNav"
+import Introduction from "./components/Introduction"
 import { useState } from "react"
 
 function App() {
@@ -22,11 +23,12 @@ function App() {
 			<MobileNav isOpen={isMenuOpen} closeMenu={() => setIsMenuOpen(false)} />
 			<Navbar openMenu={() => setIsMenuOpen(true)} closeMenu={() => setIsMenuOpen(false)} isOpen={isMenuOpen}/>
 			<Hero />
+			<Introduction />
 			<Services />
 			<How />
 			<WhyUs />
 			<Transition />
-			<Clients />
+			{/* <Clients /> */}
 			<Reviews />
 			<Faq />
 			<Blogs />

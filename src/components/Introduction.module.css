@@ -1,0 +1,139 @@
+.introduction {
+	padding: 200px 100px 200px 100px;
+	background-color: #f5f5f5;
+	color: #333;
+}
+
+.texts {
+	display: flex;
+	flex-direction: column;
+	gap: 160px;
+}
+
+.firstDescription {
+	font-size: 4rem;
+	font-weight: 600;
+	text-indent: 10rem;
+}
+
+.secondDescription {
+	font-size: 3rem;
+	font-weight: 600;
+	text-indent: 10rem;
+}
+
+.images {
+	display: flex;
+	gap: 20px;
+
+	margin-top: 80px;
+}
+
+.imageContainer {
+	flex: 1;
+	overflow: hidden;
+	border-radius: 10px;
+}
+
+.images img {
+	width: 100%;
+	aspect-ratio: 1/1;
+	border-radius: 10px;
+	object-fit: cover;
+	transition: transform 0.4s ease;
+}
+
+.images img:hover {
+	transform: scale(1.05);
+}
+
+/* Large desktops */
+@media (max-width: 1536px) {
+	.introduction {
+		padding: 180px 50px 100px 50px;
+	}
+}
+
+/* Laptops */
+@media (max-width: 1280px) {
+	.introduction {
+		padding: 160px 50px 100px 50px;
+	}
+
+	.texts {
+		gap: 80px;
+	}
+
+	.firstDescription {
+		font-size: 3rem;
+		text-indent: 8rem;
+	}
+
+	.secondDescription {
+		font-size: 2rem;
+		text-indent: 8rem;
+	}
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+	.introduction {
+		padding: 160px 24px 100px 24px;
+	}
+
+	.firstDescription {
+		font-size: clamp(2rem, 5vw, 3rem);
+		text-indent: 8rem;
+	}
+
+	.secondDescription {
+		font-size: clamp(1.5rem, 4vw, 2rem);
+		text-indent: 8rem;
+	}
+
+	.images {
+		margin-top: 60px;
+	}
+
+	.imageContainer:last-child {
+		display: none;
+	}
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+	.introduction {
+		padding: 100px 24px 100px 24px;
+	}
+
+	.firstDescription {
+		font-size: clamp(2rem, 5vw, 2.5rem);
+		text-indent: 4rem;
+	}
+
+	.secondDescription {
+		font-size: clamp(1.4rem, 4vw, 2rem);
+		text-indent: 4rem;
+	}
+
+   .images {
+		margin-top: 40px;
+	}
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+   .texts {
+		gap: 60px;
+	}
+
+   .firstDescription {
+      font-size: clamp(1.7rem, 5vw, 2rem);
+      text-indent: 2rem;
+   }
+
+   .secondDescription {
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      text-indent: 2rem;
+   }
+}
