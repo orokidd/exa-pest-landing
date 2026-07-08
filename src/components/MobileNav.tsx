@@ -1,13 +1,11 @@
 import styles from "./MobileNav.module.css"
+import { useNavbar } from "../state/NavbarContext"
 
-type MobileMenuProps = {
-	isOpen: boolean
-	closeMenu: () => void
-}
+export default function MobileNav() {
+	const { isMenuOpen, closeMenu } = useNavbar()
 
-export default function MobileNav({ isOpen, closeMenu }: MobileMenuProps) {
 	return (
-		<div className={`${styles.mobileNav} ${isOpen ? styles.open : ""}`} onClick={closeMenu}>
+		<div className={`${styles.mobileNav} ${isMenuOpen ? styles.open : ""}`} onClick={closeMenu}>
 			<div className={styles.mobileNavLinks} onClick={(e) => e.stopPropagation()}>
 				<a href="#services">Services</a>
 				<a href="#about">About</a>

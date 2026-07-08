@@ -9,10 +9,13 @@ export default function Introduction() {
 		<div className={styles.introduction}>
 			<div className={styles.texts}>
 				<p className={styles.firstDescription}>
-					We are a professional pest control company that provides effective and safe pest control solutions for <i>residential</i> and <i>commercial properties</i>.
+					We are a professional pest control company that provides effective and safe pest control solutions for <span className={styles.italicText}>residential</span> and{" "}
+					<span className={styles.italicText}>commercial properties</span>.
 				</p>
 
-				<p className={styles.secondDescription}>Backed by years of hands-on industry experience, our team of experienced technicians is dedicated to delivering high-quality services that meet the unique needs of our clients.</p>
+				<p className={styles.secondDescription}>
+					Backed by years of hands-on industry experience, our team of experienced technicians is dedicated to delivering high-quality services that meet the unique needs of our clients.
+				</p>
 			</div>
 
 			<div className={styles.images}>

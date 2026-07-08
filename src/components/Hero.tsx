@@ -13,7 +13,7 @@ export default function Hero() {
 				<p className={styles.smallText}>
 					Professional pest control for homes and businesses.
 					<br />
-					Fast, safe, and guaranteed results.
+					Based in Balikpapan, Indonesia.
 				</p>
 
 				<div className={styles.heroButton}>

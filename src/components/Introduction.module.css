@@ -22,6 +22,11 @@
 	text-indent: 10rem;
 }
 
+.italicText {
+   font-family: serif;
+   font-style: italic;
+}
+
 .images {
 	display: flex;
 	gap: 20px;
