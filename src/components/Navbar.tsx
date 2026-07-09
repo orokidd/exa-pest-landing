@@ -5,8 +5,6 @@ import { useEffect, useRef, useState } from "react"
 import { NavLink } from "react-router"
 import { useNavbar } from "../state/NavbarContext.tsx"
 
-
-
 export default function Navbar() {
 	const { isMenuOpen, openMenu, closeMenu } = useNavbar()
 	const [hidden, setHidden] = useState(false)
@@ -47,7 +45,9 @@ export default function Navbar() {
 		<div className={styles.navWrapper}>
 			<nav className={`${styles.navbar} ${hidden ? styles.hidden : ""}`}>
 				<div className="nav-logo">
-					<img src={companyLogo} className={styles.navLogoImg} alt="Exa Pest Logo" />
+					<NavLink to="/">
+						<img src={companyLogo} className={styles.navLogoImg} alt="Exa Pest Logo" />
+					</NavLink>
 				</div>
 				<div className={styles.navLinks}>
 					<NavLink to="/services">Services</NavLink>

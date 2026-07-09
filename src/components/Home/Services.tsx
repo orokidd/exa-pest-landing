@@ -1,9 +1,9 @@
 import styles from "./Services.module.css"
-import img1 from "../assets/kecoa.jpg"
-import img2 from "../assets/tikus.png"
-import img3 from "../assets/semut.jpg"
-import img4 from "../assets/nyamuk.webp"
-import img5 from "../assets/rayap.jpeg"
+import img1 from "../../assets/kecoa.jpg"
+import img2 from "../../assets/tikus.png"
+import img3 from "../../assets/semut.jpg"
+import img4 from "../../assets/nyamuk.webp"
+import img5 from "../../assets/rayap.jpeg"
 
 import gsap from "gsap"
 import { Draggable } from "gsap/Draggable"
@@ -11,7 +11,7 @@ import { useRef } from "react"
 import { useGSAP } from "@gsap/react"
 
 // @ts-expect-error - helper is a plain JS module without types
-import horizontalLoop from "../helper/horizontalLoop"
+import horizontalLoop from "../../helper/horizontalLoop"
 
 gsap.registerPlugin(Draggable)
 

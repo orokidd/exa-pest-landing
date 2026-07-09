@@ -1,6 +1,6 @@
 import { useState } from "react"
 import styles from "./Faq.module.css"
-import { LucideArrow } from "../assets/icons.tsx"
+import { LucideArrow } from "../../assets/icons.tsx"
 
 const faqs = [
 	{

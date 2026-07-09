@@ -4,7 +4,7 @@
 	left: 0;
 	right: 0;
 	width: 100%;
-	max-width: 1200px;
+	max-width: 1500px;
 	margin: 16px auto;
 
 	display: flex;
@@ -45,7 +45,7 @@
 	cursor: pointer;
 }
 
-@media screen and (max-width: 1220px) {
+@media screen and (max-width: 1540px) {
     .navbar {
         width: 90%;
     }

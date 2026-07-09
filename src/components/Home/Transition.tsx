@@ -1,8 +1,8 @@
 import styles from "./Transition.module.css"
-import img1 from "../assets/img13.jpeg"
-import img2 from "../assets/img8.jpeg"
-import img3 from "../assets/img9.jpeg"
-import img4 from "../assets/img15.jpeg"
+import img1 from "../../assets/img13.jpeg"
+import img2 from "../../assets/img8.jpeg"
+import img3 from "../../assets/img9.jpeg"
+import img4 from "../../assets/img15.jpeg"
 
 import { useRef, useEffect, useState } from "react"
 

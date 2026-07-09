@@ -1,8 +1,8 @@
 import styles from "./How.module.css"
-import inspect from "../assets/json/search.json"
-import plan from "../assets/json/note.json"
-import bug from "../assets/json/bug.json"
-import message from "../assets/json/chat.json"
+import inspect from "../../assets/json/search.json"
+import plan from "../../assets/json/note.json"
+import bug from "../../assets/json/bug.json"
+import message from "../../assets/json/chat.json"
 
 import { useRef } from "react"
 import { Player } from "@lordicon/react"

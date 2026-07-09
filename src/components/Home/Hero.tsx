@@ -1,4 +1,4 @@
-import heroImg from "../assets/hero-img4.jpeg"
+import heroImg from "../../assets/hero-img4.jpeg"
 import styles from "./Hero.module.css"
 
 export default function Hero() {

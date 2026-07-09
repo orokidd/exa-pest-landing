@@ -1,9 +1,9 @@
 import styles from "./Blogs.module.css"
 
-import img1 from "../assets/blogs/img1.jpg"
-import img2 from "../assets/blogs/img2.jpg"
-import img3 from "../assets/blogs/img3.png"
-import img4 from "../assets/blogs/img4.jpg"
+import img1 from "../../assets/blogs/img1.jpg"
+import img2 from "../../assets/blogs/img2.jpg"
+import img3 from "../../assets/blogs/img3.png"
+import img4 from "../../assets/blogs/img4.jpg"
 
 const blogs = [
 	{

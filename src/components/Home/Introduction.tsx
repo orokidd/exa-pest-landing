@@ -1,8 +1,8 @@
 import styles from "./Introduction.module.css"
 
-import img1 from "../assets/img18.jpeg"
-import img2 from "../assets/img9.jpeg"
-import img3 from "../assets/img21.jpeg"
+import img1 from "../../assets/img18.jpeg"
+import img2 from "../../assets/img9.jpeg"
+import img3 from "../../assets/img21.jpeg"
 
 export default function Introduction() {
 	return (
