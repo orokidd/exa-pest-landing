@@ -1,0 +1,70 @@
+.container {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+
+	max-width: 1500px;
+	margin: 100px auto 40px auto;
+	padding-bottom: 100px;
+	color: #333;
+
+	border-bottom: 1px solid #e6e6e6;
+}
+
+.title p {
+	font-size: 1.4rem;
+	font-weight: 500;
+}
+
+.main {
+	display: flex;
+	flex-direction: column;
+	position: relative;
+
+	max-width: 900px;
+}
+
+.value {
+	display: flex;
+	padding: 40px 30px;
+
+	overflow: hidden;
+	z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.value:hover {
+    color: #e6e6e6;
+}
+
+.value:hover .valueDescription{
+    color: #d9d9d9;
+}
+
+.valueName {
+	flex: 1;
+	font-size: 2.4rem;
+	font-weight: 600;
+}
+
+.valueDescription {
+	flex: 1;
+	font-weight: 500;
+	color: #555;
+    transition: all 0.3s ease;
+}
+
+.overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	background-color: #152042;
+	z-index: 0;
+	pointer-events: none;
+
+	transition:
+		transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.2s ease;
+}

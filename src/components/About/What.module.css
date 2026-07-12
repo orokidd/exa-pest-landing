@@ -1,0 +1,24 @@
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    max-width: 1500px;
+    margin: 100px auto 40px auto;
+    padding-bottom: 240px;
+    color: #333;
+
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.title p {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.description p {
+    max-width: 900px;
+    font-size: 3rem;
+    font-weight: 500;
+    word-spacing: -2px;
+}

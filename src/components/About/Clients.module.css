@@ -1,0 +1,177 @@
+.wrapper {
+	max-width: 1500px;
+	margin: 100px auto 140px auto;
+}
+
+.heading {
+	display: flex;
+	justify-content: space-between;
+	padding: 40px 0 100px 0;
+}
+
+.main {
+	display: flex;
+	gap: 40px;
+}
+
+.textLeft {
+	font-size: 1.4rem;
+	font-weight: 500;
+	color: #555;
+}
+
+.textRight {
+    max-width: 900px;
+	font-size: 2.4rem;
+	font-weight: 500;
+	color: #333;
+}
+
+.clientList {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 80px 40px;
+}
+
+.client {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+
+	min-width: 0;
+	max-height: 200px;
+
+	/* padding: 30px; */
+	transition: all 0.3s ease;
+	--size: 12px;
+	--thickness: 1px;
+	--corner-color: rgb(172, 172, 172);
+
+	background:
+        /* top left */
+		linear-gradient(var(--corner-color), var(--corner-color)) top left / var(--size) var(--thickness) no-repeat,
+		linear-gradient(var(--corner-color), var(--corner-color)) top left / var(--thickness) var(--size) no-repeat,
+		/* top right */ linear-gradient(var(--corner-color), var(--corner-color)) top right / var(--size) var(--thickness) no-repeat,
+		linear-gradient(var(--corner-color), var(--corner-color)) top right / var(--thickness) var(--size) no-repeat,
+		/* bottom left */ linear-gradient(var(--corner-color), var(--corner-color)) bottom left / var(--size) var(--thickness) no-repeat,
+		linear-gradient(var(--corner-color), var(--corner-color)) bottom left / var(--thickness) var(--size) no-repeat,
+		/* bottom right */ linear-gradient(var(--corner-color), var(--corner-color)) bottom right / var(--size) var(--thickness) no-repeat,
+		linear-gradient(var(--corner-color), var(--corner-color)) bottom right / var(--thickness) var(--size) no-repeat;
+}
+
+.client:hover {
+	--corner-color: rgb(100, 100, 100);
+	--size: 20px;
+
+	background-color: rgb(242, 242, 242);
+}
+
+.clientList img {
+	padding: 20px;
+	/* width: 550px; */
+	aspect-ratio: 1/1;
+	object-fit: contain;
+}
+
+.clientName {
+	font-size: 0.8rem;
+	font-weight: 400;
+	color: #555;
+	min-height: 2rem;
+	/* padding: 20px; */
+}
+
+@keyframes borderAnimation {
+	0% {
+		border-radius: 8px;
+	}
+	100% {
+		border-radius: 24px;
+	}
+}
+
+/* Large desktops */
+@media (max-width: 1536px) {
+	.bigText {
+		font-size: 3rem;
+	}
+
+	.clientList {
+		gap: 40px;
+	}
+}
+
+/* Laptops */
+@media (max-width: 1280px) {
+	.heading {
+		padding: 100px 50px;
+	}
+
+	.clientList {
+		gap: 20px;
+	}
+
+	.main {
+		gap: 40px;
+
+		padding: 0 50px 160px 50px;
+	}
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+	.bigText {
+		font-size: clamp(1.5rem, 6vw, 3rem);
+		text-indent: 6rem;
+	}
+
+	.mainParagraph {
+		font-size: 1.2rem;
+	}
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+	.heading {
+		padding: 100px 24px 50px 24px;
+	}
+
+	.bigText {
+		text-indent: 4rem;
+	}
+
+	.mainParagraph {
+		font-size: 1rem;
+	}
+
+	.main {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+
+		padding: 0 24px 120px 24px;
+	}
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+	.clientList {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 40px;
+	}
+
+	.innerBorder:hover {
+		animation: none;
+	}
+
+	.clientList img {
+		padding: 4px;
+	}
+
+	.clientName {
+		font-size: 0.7rem;
+		min-height: 2rem;
+		/* padding: 20px; */
+	}
+}
