@@ -14,6 +14,7 @@
 .title p {
 	font-size: 1.4rem;
 	font-weight: 500;
+	padding: 40px 0;
 }
 
 .main {
@@ -30,15 +31,15 @@
 
 	overflow: hidden;
 	z-index: 1;
-    transition: all 0.3s ease;
+	transition: all 0.3s ease;
 }
 
 .value:hover {
-    color: #e6e6e6;
+	color: #e6e6e6;
 }
 
-.value:hover .valueDescription{
-    color: #d9d9d9;
+.value:hover .valueDescription {
+	color: #d9d9d9;
 }
 
 .valueName {
@@ -51,7 +52,7 @@
 	flex: 1;
 	font-weight: 500;
 	color: #555;
-    transition: all 0.3s ease;
+	transition: all 0.3s ease;
 }
 
 .overlay {
@@ -67,4 +68,65 @@
 		width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
 		height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
 		opacity 0.2s ease;
+}
+
+/* Large desktops */
+@media (max-width: 1536px) {
+	.container {
+		width: 90%;
+	}
+
+	.valueName {
+		font-size: 2rem;
+	}
+}
+
+/* Laptops */
+@media (max-width: 1280px) {
+	.main {
+		max-width: 700px;
+	}
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+	.container {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.main {
+		max-width: 800px;
+	}
+
+	.value {
+		display: flex;
+		padding: 40px 0;
+	}
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+	.container {
+		width: 95%;
+	}
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+	.value {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+
+		padding: 20px 0;
+	}
+
+	.valueName {
+		font-size: 1.8rem;
+	}
+
+	.valueDescription {
+		font-size: 1.1rem;
+	}
 }

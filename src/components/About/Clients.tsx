@@ -1,16 +1,17 @@
 import styles from "./Clients.module.css"
 
-import tribunLogo from "../../assets/clients-logo/tribun.png"
-import djpLogo from "../../assets/clients-logo/djp.png"
-import ramayanaLogo from "../../assets/clients-logo/ramayana.png"
-import plazaLogo from "../../assets/clients-logo/plazabpn.jpg"
+import tribunLogo from "../../assets/clients-logo/logo_tribunkaltim.png"
+import djpLogo from "../../assets/clients-logo/logo_djp.png"
+import ramayanaLogo from "../../assets/clients-logo/logo_ramayana.png"
+import plazaLogo from "../../assets/clients-logo/logo_plazabpn.png"
+import bhcLogo from "../../assets/clients-logo/logo_bhc.png"
 
 const clients = [
 	{ name: "Tribun Kaltim", logo: tribunLogo },
 	{ name: "DJP", logo: djpLogo },
 	{ name: "Ramayana", logo: ramayanaLogo },
 	{ name: "Plaza Balikpapan", logo: plazaLogo },
-	{ name: "Tribun Kaltim", logo: tribunLogo },
+	{ name: "Batakan Housing Complex", logo: bhcLogo },
 	{ name: "DJP", logo: djpLogo },
 	{ name: "Ramayana", logo: ramayanaLogo },
 	{ name: "Plaza Balikpapan", logo: plazaLogo },
