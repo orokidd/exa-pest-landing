@@ -7,7 +7,7 @@ import Values from "../components/About/Values"
 import Footer from "../components/Footer"
 import FooterEnd from "../components/FooterEnd"
 import Clients from "../components/About/Clients"
-import Transition from "../components/About/Transition"
+import Commitment from "../components/About/Commitment"
 
 export default function About() {
 	return (
@@ -19,7 +19,7 @@ export default function About() {
 			<History />
 			<Values />
 			<Clients />
-			<Transition />
+			<Commitment />
 			<Footer />
 			<FooterEnd />
 		</>

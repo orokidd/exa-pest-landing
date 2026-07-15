@@ -104,4 +104,7 @@
 
 /* Small phones */
 @media (max-width: 480px) {
+	.downButton {
+	display: none;
+}
 }

@@ -1,0 +1,67 @@
+.container {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+
+	padding: 200px 0;
+	background-color: #f6f6f6;
+	overflow: hidden;
+}
+
+.content {
+	max-width: 1500px;
+	margin: auto;
+
+	text-align: center;
+	z-index: 2;
+}
+
+.itemHeader {
+	font-weight: 600;
+	font-size: 3rem;
+}
+
+.itemDesc {
+	font-weight: 500;
+	font-size: 1.1rem;
+	color: #7a7a7a;
+	max-width: 700px;
+	margin-top: 20px;
+	line-height: 1.5;
+}
+
+/* Large desktops */
+@media (max-width: 1536px) {
+}
+
+/* Laptops */
+@media (max-width: 1280px) {
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+	.content {
+		padding: 40px;
+	}
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+	.container {
+		padding: 100px 0;
+	}
+
+	.itemHeader {
+		font-size: 2rem;
+	}
+
+	.itemDesc {
+		font-size: 1rem;
+		max-width: 700px;
+	}
+}

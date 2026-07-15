@@ -1,15 +1,8 @@
-import styles from "./Transition.module.css"
-import bgVid from "../../assets/video/bg2.mp4"
+import styles from "./Commitment.module.css"
 
-export default function Transition() {
+export default function Commitment() {
 	return (
 		<div className={styles.container}>
-			<video className={styles.backgroundVideo} autoPlay muted loop playsInline>
-				<source src={bgVid} type="video/mp4" />
-			</video>
-
-            <div className={styles.overlay}></div>
-
 			<div className={styles.content}>
 				<h1 className={styles.itemHeader}>Our Commitment to You</h1>
 				<p className={styles.itemDesc}>

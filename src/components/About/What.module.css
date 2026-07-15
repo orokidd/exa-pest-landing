@@ -59,7 +59,7 @@
 
 	.container {
 		width: 95%;
-		margin: 100px auto;
+		margin: 100px auto 40px auto;
         padding-bottom: 100px;
 	}
 
@@ -71,4 +71,7 @@
 
 /* Small phones */
 @media (max-width: 480px) {
+	.description p {
+		font-size: clamp(1.2rem, 8vw, 2.4rem);
+	}
 }

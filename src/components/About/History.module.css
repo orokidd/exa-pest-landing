@@ -92,4 +92,7 @@
 
 /* Small phones */
 @media (max-width: 480px) {
+	.image {
+		max-height: 260px;
+	}
 }

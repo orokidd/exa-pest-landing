@@ -1,177 +1,197 @@
 .wrapper {
-	max-width: 1500px;
-	margin: 100px auto 140px auto;
+    max-width: 1500px;
+    margin: 60px auto 80px auto;
+    padding: 0 24px;
 }
 
 .heading {
-	display: flex;
-	justify-content: space-between;
-	padding: 40px 0 100px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px 0 60px 0;
 }
 
 .main {
-	display: flex;
-	gap: 40px;
+    display: flex;
+    gap: 40px;
 }
 
 .textLeft {
-	font-size: 1.4rem;
-	font-weight: 500;
-	color: #555;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #555;
+    flex-shrink: 0;
 }
 
 .textRight {
     max-width: 900px;
-	font-size: 3rem;
-	font-weight: 500;
-	color: #333;
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    font-weight: 500;
+    color: #333;
 }
 
 .clientList {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 80px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 24px;
+    width: 100%;
 }
 
 .client {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
 
-	min-width: 0;
-	max-height: 200px;
+    min-width: 0;
+    max-height: 200px;
 
-	/* padding: 30px; */
-	transition: all 0.3s ease;
-	--size: 12px;
-	--thickness: 1px;
-	--corner-color: rgb(172, 172, 172);
+    transition: all 0.3s ease;
+    --size: 12px;
+    --thickness: 1px;
+    --corner-color: rgb(172, 172, 172);
 
-	background:
-        /* top left */
-		linear-gradient(var(--corner-color), var(--corner-color)) top left / var(--size) var(--thickness) no-repeat,
-		linear-gradient(var(--corner-color), var(--corner-color)) top left / var(--thickness) var(--size) no-repeat,
-		/* top right */ linear-gradient(var(--corner-color), var(--corner-color)) top right / var(--size) var(--thickness) no-repeat,
-		linear-gradient(var(--corner-color), var(--corner-color)) top right / var(--thickness) var(--size) no-repeat,
-		/* bottom left */ linear-gradient(var(--corner-color), var(--corner-color)) bottom left / var(--size) var(--thickness) no-repeat,
-		linear-gradient(var(--corner-color), var(--corner-color)) bottom left / var(--thickness) var(--size) no-repeat,
-		/* bottom right */ linear-gradient(var(--corner-color), var(--corner-color)) bottom right / var(--size) var(--thickness) no-repeat,
-		linear-gradient(var(--corner-color), var(--corner-color)) bottom right / var(--thickness) var(--size) no-repeat;
+    background:
+        linear-gradient(var(--corner-color), var(--corner-color)) top left / var(--size) var(--thickness) no-repeat,
+        linear-gradient(var(--corner-color), var(--corner-color)) top left / var(--thickness) var(--size) no-repeat,
+        linear-gradient(var(--corner-color), var(--corner-color)) top right / var(--size) var(--thickness) no-repeat,
+        linear-gradient(var(--corner-color), var(--corner-color)) top right / var(--thickness) var(--size) no-repeat,
+        linear-gradient(var(--corner-color), var(--corner-color)) bottom left / var(--size) var(--thickness) no-repeat,
+        linear-gradient(var(--corner-color), var(--corner-color)) bottom left / var(--thickness) var(--size) no-repeat,
+        linear-gradient(var(--corner-color), var(--corner-color)) bottom right / var(--size) var(--thickness) no-repeat,
+        linear-gradient(var(--corner-color), var(--corner-color)) bottom right / var(--thickness) var(--size) no-repeat;
 }
 
 .client:hover {
-	--corner-color: rgb(100, 100, 100);
-	--size: 20px;
+    --corner-color: rgb(100, 100, 100);
+    --size: 20px;
 
-	background-color: rgb(242, 242, 242);
+    background-color: rgb(242, 242, 242);
 }
 
 .clientList img {
-	padding: 20px;
-	/* width: 550px; */
-	aspect-ratio: 1/1;
-	object-fit: contain;
+    width: 100%;
+    padding: 20px;
+    aspect-ratio: 1/1;
+    object-fit: contain;
 }
 
 .clientName {
-	font-size: 0.8rem;
-	font-weight: 400;
-	color: #555;
-	min-height: 2rem;
-	/* padding: 20px; */
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #555;
+    min-height: 2rem;
 }
 
 @keyframes borderAnimation {
-	0% {
-		border-radius: 8px;
-	}
-	100% {
-		border-radius: 24px;
-	}
+    0% {
+        border-radius: 8px;
+    }
+    100% {
+        border-radius: 24px;
+    }
 }
 
 /* Large desktops */
 @media (max-width: 1536px) {
-	.bigText {
-		font-size: 3rem;
-	}
+    .textRight {
+        font-size: clamp(1.5rem, 2.8vw, 2.6rem);
+    }
 
-	.clientList {
-		gap: 40px;
-	}
+    .clientList {
+        gap: 32px 20px;
+    }
 }
 
 /* Laptops */
 @media (max-width: 1280px) {
-	.heading {
-		padding: 100px 50px;
-	}
+    .wrapper {
+        margin: 40px auto 60px auto;
+    }
 
-	.clientList {
-		gap: 20px;
-	}
+    .heading {
+        padding: 60px 0 50px 0;
+    }
 
-	.main {
-		gap: 40px;
+    .clientList {
+        gap: 24px 16px;
+    }
 
-		padding: 0 50px 160px 50px;
-	}
+    .main {
+        gap: 40px;
+    }
 }
 
 /* Tablets */
 @media (max-width: 1024px) {
-	.bigText {
-		font-size: clamp(1.5rem, 6vw, 3rem);
-		text-indent: 6rem;
-	}
+    .heading {
+        flex-direction: column;
+        gap: 20px;
+        padding: 40px 0;
+    }
 
-	.mainParagraph {
-		font-size: 1.2rem;
-	}
+    .textLeft {
+        font-size: 1.2rem;
+    }
+
+    .textRight {
+        max-width: 100%;
+        font-size: clamp(1.4rem, 4vw, 2.2rem);
+    }
+
+    .clientList {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 /* Mobile */
 @media (max-width: 768px) {
-	.heading {
-		padding: 100px 24px 50px 24px;
-	}
+    .wrapper {
+        margin: 24px auto 40px auto;
+        padding: 0 16px;
+    }
 
-	.bigText {
-		text-indent: 4rem;
-	}
+    .heading {
+        padding: 32px 0;
+    }
 
-	.mainParagraph {
-		font-size: 1rem;
-	}
+    .textRight {
+        font-size: 1.3rem;
+    }
 
-	.main {
-		display: flex;
-		flex-direction: column;
-		gap: 40px;
+    .main {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
 
-		padding: 0 24px 120px 24px;
-	}
+    .clientList {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+    }
+
+    .client:hover {
+        --size: 14px;
+    }
 }
 
 /* Small phones */
 @media (max-width: 480px) {
-	.clientList {
-		grid-template-columns: repeat(3, 1fr);
-		gap: 40px;
-	}
+    .wrapper {
+        padding: 0 12px;
+    }
 
-	.innerBorder:hover {
-		animation: none;
-	}
+    .clientList {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 12px;
+    }
 
-	.clientList img {
-		padding: 4px;
-	}
+    .clientList img {
+        padding: 4px;
+    }
 
-	.clientName {
-		font-size: 0.7rem;
-		min-height: 2rem;
-		/* padding: 20px; */
-	}
+    .clientName {
+        font-size: 0.7rem;
+        min-height: 2rem;
+    }
 }
