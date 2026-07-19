@@ -3,7 +3,6 @@
 	gap: 60px;
 
 	padding: 160px 100px 160px 100px;
-	margin: 100px 0 0 0;
 	background-color: #0b0b0b;
 	color: #fff;
 }
@@ -160,7 +159,6 @@
 		gap: 60px;
 
 		padding: 150px 40px 100px 40px;
-		margin: 50px 0 0 0;
 		background-color: #0b0b0b;
 		color: #fff;
 	}
@@ -187,7 +185,6 @@
 @media (max-width: 768px) {
 	.container {
 		padding: 120px 24px 100px 24px;
-		margin: 40px 0 0 0;
 	}
 
 	.imageContainer {

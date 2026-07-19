@@ -16,7 +16,7 @@ import Introduction from "../components/Home/Introduction"
 export default function Home() {
 
     return (
-        <>
+        <div>
             <MobileNav />
             <Navbar />
             <Hero />
@@ -30,6 +30,6 @@ export default function Home() {
             <Blogs />
             <Footer />
             <FooterEnd />
-        </>
+        </div>
     )
 }

@@ -1,5 +1,6 @@
 .footer {
 	padding: 120px 100px 160px 100px;
+	background-color: var(--bg-white);
 }
 
 .footerMain {

@@ -42,7 +42,7 @@ export default function Navbar() {
 	}, [])
 
 	return (
-		<div className={styles.navWrapper}>
+		
 			<nav className={`${styles.navbar} ${hidden ? styles.hidden : ""}`}>
 				<div className="nav-logo">
 					<NavLink to="/">
@@ -62,6 +62,6 @@ export default function Navbar() {
 					{isMenuOpen ? <NavClose /> : <NavMenu />}
 				</div>
 			</nav>
-		</div>
+		
 	)
 }

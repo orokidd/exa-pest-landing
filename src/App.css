@@ -67,6 +67,13 @@ button {
 
 /* own css */
 
+:root {
+  --bg-white: #ffffff;
+  --bg-offwhite: #f6f6f6;
+  --bg-offwhite2: #e5e5e5;
+  --bg-offwhite3: #d8d8d8;
+}
+
 @font-face {
 	font-family: inter;
 	src: url("./assets/Inter_variable.ttf") format("truetype");
@@ -78,7 +85,6 @@ button {
 }
 
 body {
-	background-color: var(--bg);
-	color: var(--fg);
 	font-family: satoshi;
+	background-color: var(--bg-offwhite);
 }

@@ -2,6 +2,7 @@
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	padding: 200px 100px 100px;
+	background-color: var(--bg-white);
 }
 
 .text1 {
@@ -36,6 +37,7 @@
 	position: relative;
 	display: flex;
 	overflow: hidden;
+	background-color: var(--bg-white);
 }
 
 .dragLabel {

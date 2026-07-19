@@ -1,5 +1,6 @@
 .heading {
 	padding: 200px 100px 100px 100px;
+	background-color: var(--bg-white);
 }
 
 .bigText {
@@ -21,6 +22,7 @@
 	justify-content: center;
 	gap: 40px;
 	padding: 0 100px 100px 100px;
+	background-color: var(--bg-white);
 }
 
 .card {
