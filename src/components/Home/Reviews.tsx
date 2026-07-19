@@ -46,7 +46,6 @@ const contactInfo = {
 }
 
 const CARD_ROTATIONS = [20, -40, 50]
-const SCROLL_DISTANCE = 850
 const LOOP_SPEED = 0.5
 
 function ReviewCard({ review, logo, company }: { review: string; logo: string; company: string }) {
