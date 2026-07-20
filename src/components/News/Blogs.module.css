@@ -101,6 +101,40 @@
 	font-size: 0.9rem;
 }
 
+.showMoreContainer {
+	display: flex;
+	justify-content: center;
+	padding-top: 80px;
+}
+
+.showMoreButton {
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+
+    border: 1px solid #aaaaaa;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: .8rem;
+	font-weight: 500;
+    color: #494949;
+    cursor: pointer;
+}
+
+.showMoreButton::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #fff;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+}
+
+.showMoreButton:hover::before {
+    transform: translateY(0);
+}
+
 /* Tablets */
 @media (max-width: 1024px) {
 	.blogsContainer {

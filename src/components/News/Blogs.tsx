@@ -1,3 +1,4 @@
+import { useState } from "react"
 import styles from "./Blogs.module.css"
 import { blogs } from "../../assets/blogs/news"
 
@@ -26,6 +27,14 @@ function BlogCard({ title, thumbnail, date, minRead, index }: { title: string; t
 
 export default function Blogs() {
 	const rest = blogs.slice(1)
+	const [visibleCount, setVisibleCount] = useState(4)
+
+	const visibleBlogs = rest.slice(0, visibleCount)
+	const hasMore = visibleCount < rest.length
+
+	const handleShowMore = () => {
+		setVisibleCount((prev) => prev + 4)
+	}
 
 	return (
 		<div className={styles.blogsContainer}>
@@ -35,10 +44,18 @@ export default function Blogs() {
 			</div>
 
 			<div className={styles.cardsContainer}>
-				{rest.slice(0, 4).map((item, index) => (
-					<BlogCard title={item.title} thumbnail={item.thumbnail} date={item.date} minRead={item.minRead} index={index} />
+				{visibleBlogs.map((item, index) => (
+					<BlogCard key={index} title={item.title} thumbnail={item.thumbnail} date={item.date} minRead={item.minRead} index={index} />
 				))}
 			</div>
+
+			{hasMore && (
+				<div className={styles.showMoreContainer}>
+					<button className={styles.showMoreButton} onClick={handleShowMore}>
+						LOAD MORE ARTICLES
+					</button>
+				</div>
+			)}
 		</div>
 	)
 }
