@@ -1,0 +1,43 @@
+.heading {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+
+	background: none;
+	border: none;
+	padding: 24px 4px;
+	cursor: pointer;
+	text-align: left;
+}
+
+.icon {
+	flex-shrink: 0;
+	font-size: 1.4rem;
+	font-weight: 400;
+	transition: transform 0.3s ease;
+}
+
+.iconOpen {
+	transform: rotate(45deg);
+}
+
+.contentWrapper {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.3s ease;
+}
+
+.contentOpen {
+	grid-template-rows: 1fr;
+}
+
+.content {
+	overflow: hidden;
+	min-height: 0;
+}
+
+.content p {
+	padding-bottom: 24px;
+}

@@ -1,0 +1,110 @@
+.hero {
+	max-width: 1500px;
+	margin: 100px auto;
+	/* background-color: #f5f5f5; */
+	color: #333;
+}
+
+.heading > p {
+	font-weight: 600;
+	font-size: 8rem;
+}
+
+.heading {
+	padding: 100px 0;
+	border-bottom: 1px solid #e6e6e6;
+}
+
+.exaText {
+	color: #9da5b4;
+}
+
+.transition {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+
+	padding: 60px 0;
+}
+
+.transition p {
+	font-weight: 500;
+	font-size: 1.6rem;
+	max-width: 540px;
+}
+
+.downButton {
+	padding: 14px;
+	background-color: #152042;
+	border-radius: 12px;
+	cursor: pointer;
+}
+
+.downButton svg {
+	stroke: white;
+	width: 18px;
+	height: 18px;
+}
+
+.bottomImage {
+	border-radius: 30px;
+	overflow: hidden;
+}
+
+.bottomImage img {
+	width: 100%;
+	max-height: 600px;
+	object-fit: cover;
+}
+
+/* Large desktops */
+@media (max-width: 1536px) {
+	.hero {
+		width: 90%;
+		margin: 100px auto;
+	}
+
+	.transition p {
+		font-size: clamp(1rem, 2vw, 1.6rem);
+		max-width: 540px;
+	}
+
+	.bottomImage img {
+		width: 100%;
+		height: 45vw;
+	}
+}
+
+/* Laptops */
+@media (max-width: 1280px) {
+	.heading > p {
+		font-size: clamp(2rem, 10vw, 8rem);
+	}
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+	.transition p {
+		max-width: 340px;
+	}
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+	.hero {
+		width: 95%;
+		margin: 100px auto;
+	}
+
+	.heading {
+		padding: 60px 0;
+		border-bottom: 1px solid #e6e6e6;
+	}
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+	.downButton {
+	display: none;
+}
+}
