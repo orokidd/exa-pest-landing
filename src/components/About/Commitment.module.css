@@ -81,7 +81,7 @@
 	}
 
 	.itemDesc {
-		font-size: 1.2rem;
+		font-size: 1.1rem;
 		flex: 0;
 	}
 }
@@ -89,7 +89,7 @@
 /* Small phones */
 @media (max-width: 480px) {
 	.content {
-		padding: 36px 20px;
+		padding: 40px 30px;
 	}
 
 	.itemHeader {
@@ -97,7 +97,7 @@
 	}
 
 	.itemDesc {
-		font-size: 1.1rem;
+		font-size: 1rem;
 		flex: 0;
 	}
 }

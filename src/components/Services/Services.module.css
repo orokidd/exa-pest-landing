@@ -1,15 +1,33 @@
-.heading {
-	width: 100%;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 16px;
+.container {
+	max-width: 1500px;
+	margin: 100px auto 80px auto;
+	color: #333;
+}
 
-	background: none;
-	border: none;
-	padding: 24px 4px;
-	cursor: pointer;
-	text-align: left;
+.headingNumber {
+    min-width: 120px;
+    color: #ccc;
+}
+
+.heading {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    background: none;
+    border: none;
+    padding: 60px 4px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 5rem;
+    font-weight: 500;
+    border-bottom: 1px solid #ccc;
+}
+
+.heading p {
+    flex: 1;
+    margin: 0;
 }
 
 .icon {
@@ -34,10 +52,11 @@
 }
 
 .content {
-	overflow: hidden;
-	min-height: 0;
+    overflow: hidden;
+    min-height: 0;
+    padding-top: 32px;
 }
 
 .content p {
-	padding-bottom: 24px;
+    padding-bottom: 24px;
 }

@@ -179,6 +179,7 @@
 @media (max-width: 480px) {
     .wrapper {
         padding: 0 12px;
+        margin: 40px auto 40px auto;
     }
 
     .clientList {
@@ -188,6 +189,7 @@
 
     .clientList img {
         padding: 4px;
+        width: 60%;
     }
 
     .clientName {

@@ -71,6 +71,10 @@
 
 /* Small phones */
 @media (max-width: 480px) {
+	.container {
+	margin: 100px auto 0px auto;
+}
+
 	.description p {
 		font-size: clamp(1.2rem, 8vw, 2.4rem);
 	}
