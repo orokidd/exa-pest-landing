@@ -30,7 +30,7 @@ export default function CommercialContent() {
 
 					<p>
 						From creepy crawlies, stored product and flying insects to rodents and bed bugs, we analyse each site, the environment and risks before developing a tailored pest control plan. Our
-						services ensure a pest-free environment for your business and maintain a healthy and hygienic workplace for your staff. We’ve been protecting local workplaces for over 14 years.
+						services ensure a pest-free environment for your business and maintain a healthy and hygienic workplace for your staff. We've been protecting local workplaces for over 14 years.
 					</p>
 				</div>
 
@@ -43,7 +43,7 @@ export default function CommercialContent() {
 					</p>
 
 					<p>
-						A pest infestation can severely impact a business’s reputation, lead to costly disruptions, and even result in regulatory fines. Our comprehensive commercial pest control services go
+						A pest infestation can severely impact a business's reputation, lead to costly disruptions, and even result in regulatory fines. Our comprehensive commercial pest control services go
 						beyond simple eradication; they focus on prevention and ongoing monitoring to ensure your operations remain uninterrupted.
 					</p>
 				</div>
@@ -51,7 +51,7 @@ export default function CommercialContent() {
 
 			<div className={styles.places}>
 				{commercialAreas.map((item) => (
-					<div className={styles.place}>
+					<div className={styles.place} key={item.name}>
 						<div className={styles.placeContent}>
 							<h1>{item.name}</h1>
 							<p>{item.description}</p>

@@ -5,21 +5,21 @@ import hotel from "../../assets/services/hotel.jpg"
 import apartment from "../../assets/services/apart.jpg"
 
 const residentialAreas = [
-    {
-        name: "Residences & Houses",
-        description: "Tailored home protection plans using family- and pet-safe treatments to safeguard your living spaces, foundation, and yard from common household pests.",
-        image: house,
-    },
-    {
-        name: "Hotels & Resort",
-        description: "Discreet, high-priority extermination and prevention services designed to protect guest experiences, eliminate bed bug risks, and maintain flawless hygiene standards.",
-        image: hotel,
-    },
-    {
-        name: "Apartments & Studio",
-        description: "Comprehensive multi-unit pest management engineered to stop pests from traveling through shared walls, utility pipes, and tenant common areas.",
-        image: apartment,
-    },
+	{
+		name: "Residences & Houses",
+		description: "Tailored home protection plans using family- and pet-safe treatments to safeguard your living spaces, foundation, and yard from common household pests.",
+		image: house,
+	},
+	{
+		name: "Hotels & Resort",
+		description: "Discreet, high-priority extermination and prevention services designed to protect guest experiences, eliminate bed bug risks, and maintain flawless hygiene standards.",
+		image: hotel,
+	},
+	{
+		name: "Apartments & Studio",
+		description: "Comprehensive multi-unit pest management engineered to stop pests from traveling through shared walls, utility pipes, and tenant common areas.",
+		image: apartment,
+	},
 ]
 
 export default function ResidentialContent() {
@@ -51,7 +51,7 @@ export default function ResidentialContent() {
 
 			<div className={styles.places}>
 				{residentialAreas.map((item) => (
-					<div className={styles.place}>
+					<div className={styles.place} key={item.name}>
 						<div className={styles.placeContent}>
 							<h1>{item.name}</h1>
 							<p>{item.description}</p>
