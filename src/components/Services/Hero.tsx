@@ -1,5 +1,5 @@
 import styles from "./Hero.module.css"
-import image from '../../assets/img19.jpeg'
+import image from '../../assets/img15.jpeg'
 import { ArrowDown } from "../../assets/icons"
 
 export default function Hero() {

@@ -1,5 +1,6 @@
 import styles from "./Hero.module.css"
 import { blogs } from "../../assets/blogs/news"
+import { Link } from "react-router"
 
 export default function Hero() {
 	const latestNews = blogs[0]
@@ -11,7 +12,7 @@ export default function Hero() {
 				<p className={styles.headerDesc}>Stay ahead with updates on our latest work and company announcements.</p>
 			</div>
 
-			<div className={styles.latestNews}>
+			<Link to={`/news/${latestNews.slug}`} className={styles.latestNews}>
 				<div className={styles.thumbnail}>
 					<img src={latestNews.thumbnail} alt={latestNews.title} />
 				</div>
@@ -30,7 +31,7 @@ export default function Hero() {
 						<p className={styles.minRead}>{latestNews.minRead}</p>
 					</div>
 				</div>
-			</div>
+			</Link>
 		</div>
 	)
 }

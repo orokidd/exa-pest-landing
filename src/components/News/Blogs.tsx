@@ -1,10 +1,11 @@
 import { useState } from "react"
 import styles from "./Blogs.module.css"
 import { blogs } from "../../assets/blogs/news"
+import { Link } from "react-router";
 
-function BlogCard({ title, thumbnail, date, minRead, index }: { title: string; thumbnail: string; date: string; minRead: string; index: number }) {
+function BlogCard({ title, thumbnail, date, minRead, index, slug }: { title: string; thumbnail: string; date: string; minRead: string; index: number; slug: string }) {
 	return (
-		<div key={index} className={styles.card}>
+		<Link to={`/news/${slug}`} key={index} className={styles.card}>
 			<div className={styles.thumbnail}>
 				<div className={styles.imageWrapper}>
 					<img src={thumbnail} alt="" />
@@ -21,7 +22,7 @@ function BlogCard({ title, thumbnail, date, minRead, index }: { title: string; t
 					<p>{minRead}</p>
 				</div>
 			</div>
-		</div>
+		</Link>
 	)
 }
 
@@ -45,7 +46,7 @@ export default function Blogs() {
 
 			<div className={styles.cardsContainer}>
 				{visibleBlogs.map((item, index) => (
-					<BlogCard key={index} title={item.title} thumbnail={item.thumbnail} date={item.date} minRead={item.minRead} index={index} />
+					<BlogCard key={index} title={item.title} thumbnail={item.thumbnail} date={item.date} minRead={item.minRead} index={index} slug={item.slug} />
 				))}
 			</div>
 
