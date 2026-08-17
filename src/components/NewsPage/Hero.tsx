@@ -1,4 +1,6 @@
 import styles from "./Hero.module.css"
+import { NavLink } from "react-router"
+import { ArrowLeft } from "../../assets/icons"
 
 export default function Hero({ title, date, minRead, thumbnail }: { title: string; date: string; minRead: string; thumbnail: string }) {
 	return (
@@ -6,8 +8,13 @@ export default function Hero({ title, date, minRead, thumbnail }: { title: strin
 			<div className={styles.divider}></div>
 
 			<div className={styles.main}>
-				<div className={styles.backButton}>
-					<button>BACK TO ARTICLES</button>
+				<div className={styles.aside}>
+					<div>
+						<NavLink to="/news" className={styles.backLink}>
+							<ArrowLeft />
+                            <span>BACK TO NEWS</span>
+						</NavLink>
+					</div>
 				</div>
 
 				<div className={styles.content}>

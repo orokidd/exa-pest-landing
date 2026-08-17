@@ -1,47 +1,75 @@
 .hero {
-    max-width: 1500px;
-    margin: 0 auto 100px auto;
+	max-width: 1500px;
+	margin: 0 auto 100px auto;
 	color: #333;
 }
 
 .divider {
-    width: 100%;
-    height: 1px;
-    background-color: #ccc;
-    margin-top: 140px;
+	width: 100%;
+	height: 1px;
+	background-color: #ccc;
+	margin-top: 140px;
 }
 
 .main {
-    display: flex;
-    padding-top: 60px;
+	display: flex;
+	padding-top: 60px;
 }
 
-.backButton {
-    flex: 1;
+.aside {
+	flex: 1;
+}
+
+.backLink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 20px;
+    transition: color 0.3s ease;
+}
+
+.backLink:hover {
+    color: #152042;
+}
+
+/* .downButton {
+	padding: 14px;
+	background-color: #152042;
+	border-radius: 12px;
+	cursor: pointer;
+} */
+
+.backLink svg {
+	/* stroke: white; */
+	width: 18px;
+	height: 18px;
 }
 
 .content {
-    flex: 2;
-    padding: 0 20px;
+	flex: 2;
+	padding: 0 20px;
 }
 
 .contentHeader img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 12px;
+	width: 100%;
+	height: 300px;
+	object-fit: cover;
+	border-radius: 12px;
 }
 
 .contentMeta {
-    display: flex;
-    gap: 40px;
-    margin-top: 20px;
-    color: #666;
-    font-weight: 400;
+	display: flex;
+	gap: 40px;
+	margin-top: 20px;
+	color: #666;
+	font-weight: 400;
 }
 
 .contentTitle h1 {
-    font-size: 66px;
-    font-weight: 500;
-    margin-top: 20px;
+	font-size: 66px;
+	font-weight: 500;
+	margin-top: 20px;
 }
